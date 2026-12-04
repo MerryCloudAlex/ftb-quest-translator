@@ -101,10 +101,7 @@ Extract:
 
 Restore:
 
-    .venv\Scripts\python.exe -m ftb_quest_translator.cli restore ^
-        extracted\quests.template.snbt ^
-        translations\quests.ru.json ^
-        -o output\quests.ru.snbt
+    .venv\Scripts\python.exe -m ftb_quest_translator.cli restore extracted\quests.template.snbt translations\quests.ru.json -o output\quests.ru.snbt
 
 ## Run tests
 
