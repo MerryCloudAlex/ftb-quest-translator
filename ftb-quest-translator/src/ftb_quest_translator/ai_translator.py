@@ -67,31 +67,44 @@ def _prepare_segments(
 ) -> tuple[dict[str, str], dict[str, list[tuple[str, str]]]]:
     """Separate translatable text fragments from protected tokens.
 
-    The layout stores either ("text", segment_id) or ("token", exact_token).
-    Tokens never enter an API request, so the model cannot alter or reorder them.
+    The layout stores ("text", segment_id), ("token", exact_token), or
+    ("literal", exact_whitespace). Tokens and boundary whitespace never enter
+    an API request, so the model cannot alter their contents or positions.
     """
     segments: dict[str, str] = {}
     layouts: dict[str, list[tuple[str, str]]] = {}
 
     for marker, original in originals.items():
         layout: list[tuple[str, str]] = []
-        cursor = 0
         part_number = 1
 
-        for match in _PROTECTED_TOKEN.finditer(original):
-            if match.start() > cursor:
+        def append_text_chunk(chunk: str) -> None:
+            nonlocal part_number
+            if not chunk:
+                return
+
+            leading_length = len(chunk) - len(chunk.lstrip())
+            trailing_length = len(chunk) - len(chunk.rstrip())
+            core_end = len(chunk) - trailing_length if trailing_length else len(chunk)
+            core = chunk[leading_length:core_end]
+
+            if leading_length:
+                layout.append(("literal", chunk[:leading_length]))
+            if core:
                 segment_id = f"{marker}#part{part_number}"
-                segments[segment_id] = original[cursor:match.start()]
+                segments[segment_id] = core
                 layout.append(("text", segment_id))
                 part_number += 1
+            if trailing_length:
+                layout.append(("literal", chunk[core_end:]))
+
+        cursor = 0
+        for match in _PROTECTED_TOKEN.finditer(original):
+            append_text_chunk(original[cursor:match.start()])
             layout.append(("token", match.group(0)))
             cursor = match.end()
 
-        if cursor < len(original):
-            segment_id = f"{marker}#part{part_number}"
-            segments[segment_id] = original[cursor:]
-            layout.append(("text", segment_id))
-
+        append_text_chunk(original[cursor:])
         layouts[marker] = layout
 
     return segments, layouts
@@ -106,7 +119,7 @@ def _reassemble(
     for marker, layout in layouts.items():
         pieces: list[str] = []
         for kind, value in layout:
-            if kind == "token":
+            if kind in {"token", "literal"}:
                 pieces.append(value)
             else:
                 try:
@@ -226,11 +239,7 @@ class DeepSeekTranslator:
         source_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         segments, layouts = _prepare_segments(originals)
         session_path = output_path.parent / ".sessions" / f"{output_path.stem}.ai.json"
-        # Whitespace-only fragments are structural spacing, not language.
-        # Keep them byte-for-byte instead of sending them to the model.
-        translated_segments: dict[str, str] = {
-            key: value for key, value in segments.items() if not value.strip()
-        }
+        translated_segments: dict[str, str] = {}
 
         # Checkpoints from the previous format stored complete strings with
         # formatting placeholders. Only version 2 segment checkpoints are safe
@@ -284,10 +293,7 @@ class DeepSeekTranslator:
                 "source_file": str(input_path),
                 "source_hash": source_hash,
                 "model": self.model,
-                "translated_segments": {
-                    key: value for key, value in translated_segments.items()
-                    if segments[key].strip()
-                },
+                "translated_segments": translated_segments,
             }
             _atomic_write(
                 session_path,
