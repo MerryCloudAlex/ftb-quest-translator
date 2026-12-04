@@ -45,3 +45,22 @@ def test_empty_description_entries_are_not_extracted():
     template, translations = extract_text('{description: ["", "Text"]}')
     assert translations == {"@1": "Text"}
     assert '""' in template
+
+
+def test_extract_protects_parameterized_tags_and_keeps_resource_ids():
+    source = '''{
+    id: minecraft:example_item
+    description: ["Collect {@item minecraft:oak_log}"]
+    title: "Quest title"
+    tasks: [{title: "Task title"}]
+    rewards: [{title: "Reward title"}]
+}'''
+    template, translations = extract_text(source)
+
+    assert translations == {
+        "@1": "Collect ⟦TAG:{@item minecraft:oak_log}⟧",
+        "@2": "Quest title",
+        "@3": "Task title",
+    }
+    assert "id: minecraft:example_item" in template
+    assert 'title: "Reward title"' in template
