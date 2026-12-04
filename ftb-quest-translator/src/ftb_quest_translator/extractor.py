@@ -24,7 +24,7 @@ NON_TRANSLATABLE_CONTAINERS = frozenset({
 })
 PAGEBREAK_MARKER = "{@pagebreak}"
 _FORMAT_CODE = re.compile(r"&[0-9a-fk-or]", re.IGNORECASE)
-_PROTECTED_TAG = re.compile(r"\{@[a-zA-Z0-9_]+\}")
+_PROTECTED_TAG = re.compile(r"\{@[^{}]*\}")
 
 
 def protect_formatting(value: str) -> str:
@@ -92,6 +92,12 @@ class _Scanner:
             return
         if token.type is TokenType.ATOM:
             self.advance()
+            # Unquoted resource identifiers may contain colons, for example
+            # minecraft:iron_ingot. Do not mistake those colons for key separators.
+            while (self.current.type is TokenType.COLON
+                   and self.tokens[self.position + 1].type is TokenType.ATOM):
+                self.advance()
+                self.advance()
             return
         self.fail("Expected a value")
 
