@@ -245,11 +245,12 @@ class DeepSeekTranslator:
                     and isinstance(saved, dict)
                     and set(saved) <= set(segments)
                 ):
-                    translated_segments = (
-                        _validate_batch(
-                            {key: segments[key] for key in saved}, saved
-                        ) if saved else {}
-                    )
+                    if saved:
+                        translated_segments.update(
+                            _validate_batch(
+                                {key: segments[key] for key in saved}, saved
+                            )
+                        )
             except (OSError, json.JSONDecodeError, AttributeError, AITranslationError):
                 translated_segments = {}
 
