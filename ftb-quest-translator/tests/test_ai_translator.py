@@ -44,9 +44,9 @@ def test_prepare_segments_and_reassemble_keep_tokens_exactly():
     assert all(value == value.strip() for value in segments.values())
 
     translated = {
-        "@1#part1": "До ",
+        "@1#part1": "До",
         "@1#part2": "золото",
-        "@1#part3": " после ",
+        "@1#part3": "после",
     }
     restored = _reassemble(layouts, translated)
 
@@ -134,7 +134,7 @@ def test_resume_uses_valid_segment_checkpoint(tmp_path):
             "format_version": 2,
             "source_hash": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
             "translated_segments": {
-                "@1#part1": "Первый ",
+                "@1#part1": "Первый",
                 "@1#part2": "золото",
             },
         }),
