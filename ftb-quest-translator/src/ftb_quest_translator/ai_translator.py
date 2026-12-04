@@ -1,4 +1,4 @@
-"""Translate extracted FTB Quest strings through the DeepSeek API via ProxyAPI."""
+"""Translate extracted FTB Quest strings through DeepSeek without exposing formatting tokens."""
 from __future__ import annotations
 
 import hashlib
@@ -11,7 +11,9 @@ from typing import Any
 from dotenv import load_dotenv
 from openai import OpenAI
 
-_PROTECTED_TOKEN = re.compile(r"\[\[FTB_(?:FMT|TAG):.*?\]\]")
+# These tokens are created by extractor.protect_formatting(). They are kept
+# entirely outside the text sent to the model and restored by this module.
+_PROTECTED_TOKEN = re.compile(r"\\[\\[FTB_(?:FMT|TAG):.*?\\]\\]")
 
 
 class AITranslationError(ValueError):
@@ -21,19 +23,20 @@ class AITranslationError(ValueError):
 def _atomic_write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(content, encoding="utf-8", newline="\n")
+    temporary.write_text(content, encoding="utf-8", newline="\\n")
     temporary.replace(path)
 
 
 def _validate_batch(
     originals: dict[str, str], translated: Any
 ) -> dict[str, str]:
+    """Validate a batch of plain-text fragments returned by the model."""
     if not isinstance(translated, dict):
         raise AITranslationError("Ответ модели должен быть JSON-объектом.")
 
     expected_keys = set(originals)
     received_keys = set(translated)
-    missing = sorted(expected_keys - received_keys, key=lambda key: int(key[1:]))
+    missing = sorted(expected_keys - received_keys)
     extra = sorted(received_keys - expected_keys)
     if missing or extra:
         details = []
@@ -44,32 +47,90 @@ def _validate_batch(
         raise AITranslationError("Набор ключей ответа не совпадает: " + "; ".join(details))
 
     validated: dict[str, str] = {}
-    for marker, original in originals.items():
-        value = translated[marker]
+    for segment_id in originals:
+        value = translated[segment_id]
         if not isinstance(value, str) or not value.strip():
-            raise AITranslationError(f"{marker}: модель вернула пустой или нестроковый перевод.")
-        expected_tokens = _PROTECTED_TOKEN.findall(original)
-        received_tokens = _PROTECTED_TOKEN.findall(value)
-        if expected_tokens != received_tokens:
             raise AITranslationError(
-                f"{marker}: защищённые маркеры изменены.\n"
-                f"Ожидалось: {expected_tokens}\nПолучено: {received_tokens}"
+                f"{segment_id}: модель вернула пустой или нестроковый перевод."
             )
-        validated[marker] = value
+        if _PROTECTED_TOKEN.search(value):
+            raise AITranslationError(
+                f"{segment_id}: модель вернула защищённый маркер, "
+                "хотя в запросе были только текстовые фрагменты."
+            )
+        validated[segment_id] = value
     return validated
+
+
+def _prepare_segments(
+    originals: dict[str, str],
+) -> tuple[dict[str, str], dict[str, list[tuple[str, str]]]]:
+    """Separate translatable text fragments from protected tokens.
+
+    The layout stores either ("text", segment_id) or ("token", exact_token).
+    Tokens never enter an API request, so the model cannot alter or reorder them.
+    """
+    segments: dict[str, str] = {}
+    layouts: dict[str, list[tuple[str, str]]] = {}
+
+    for marker, original in originals.items():
+        layout: list[tuple[str, str]] = []
+        cursor = 0
+        part_number = 1
+
+        for match in _PROTECTED_TOKEN.finditer(original):
+            if match.start() > cursor:
+                segment_id = f"{marker}#part{part_number}"
+                segments[segment_id] = original[cursor:match.start()]
+                layout.append(("text", segment_id))
+                part_number += 1
+            layout.append(("token", match.group(0)))
+            cursor = match.end()
+
+        if cursor < len(original):
+            segment_id = f"{marker}#part{part_number}"
+            segments[segment_id] = original[cursor:]
+            layout.append(("text", segment_id))
+
+        layouts[marker] = layout
+
+    return segments, layouts
+
+
+def _reassemble(
+    layouts: dict[str, list[tuple[str, str]]],
+    translated_segments: dict[str, str],
+) -> dict[str, str]:
+    """Rebuild complete strings, inserting every protected token verbatim."""
+    result: dict[str, str] = {}
+    for marker, layout in layouts.items():
+        pieces: list[str] = []
+        for kind, value in layout:
+            if kind == "token":
+                pieces.append(value)
+            else:
+                try:
+                    pieces.append(translated_segments[value])
+                except KeyError as exc:
+                    raise AITranslationError(
+                        f"{marker}: отсутствует перевод фрагмента {value}."
+                    ) from exc
+        result[marker] = "".join(pieces)
+    return result
 
 
 def _system_prompt() -> str:
     return """Ты профессиональный локализатор Minecraft-модпаков, специализируешься на FTB Quests и GregTech.
-Переводи предоставленные английские игровые строки на естественный русский язык.
+Переводи предоставленные текстовые фрагменты с английского на естественный русский язык.
 
 Правила:
 - Верни только JSON-объект с теми же ключами и строковыми значениями.
 - Не добавляй пояснений, Markdown или текста вне JSON.
 - Не пропускай, не переименовывай и не объединяй ключи.
-- Сохраняй все маркеры вида [[FTB_FMT:...]] и [[FTB_TAG:...]] буквально,
-  без изменений и строго в исходном порядке.
-- Маркеры — технические плейсхолдеры, их нельзя переводить.
+- На входе только обычный текст: форматирующие коды и специальные теги уже
+  извлечены программой. Не добавляй собственные служебные маркеры.
+- Некоторые фрагменты могут быть частью предложения до или после форматирования.
+  Переводи их естественно, не добавляя отсутствующий контекст.
 - Сохраняй технические сокращения и обозначения: EU, LV, MV, HV, EV, IV,
   LuV, ZPM, AE2, GTCEu, GCYM, EBF.
 - Терминология: multiblock — мультиблок; recipe — рецепт; steam — пар;
@@ -86,7 +147,7 @@ def _system_prompt() -> str:
 
 
 class DeepSeekTranslator:
-    """Translate a marker-to-text JSON file and checkpoint each successful batch."""
+    """Translate extracted JSON while preserving formatting outside the API."""
 
     def __init__(
         self,
@@ -121,7 +182,8 @@ class DeepSeekTranslator:
                     "role": "user",
                     "content": (
                         "Переведи значения JSON на русский язык. "
-                        "Сохрани ключи и защищённые маркеры.\n\n"
+                        "Верни JSON с теми же ключами. Все значения — обычные "
+                        "текстовые фрагменты, в них нет служебных маркеров.\n\n"
                         + json.dumps(batch, ensure_ascii=False)
                     ),
                 },
@@ -156,59 +218,82 @@ class DeepSeekTranslator:
         if not isinstance(originals, dict) or not originals:
             raise AITranslationError("Входной JSON должен быть непустым объектом.")
         for marker, value in originals.items():
-            if not isinstance(marker, str) or not re.fullmatch(r"@\d+", marker):
+            if not isinstance(marker, str) or not re.fullmatch(r"@\\d+", marker):
                 raise AITranslationError(f"Некорректный маркер: {marker!r}")
             if not isinstance(value, str):
                 raise AITranslationError(f"{marker}: исходное значение должно быть строкой.")
 
         source_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        segments, layouts = _prepare_segments(originals)
         session_path = output_path.parent / ".sessions" / f"{output_path.stem}.ai.json"
-        translated: dict[str, str] = {}
+        translated_segments: dict[str, str] = {}
 
+        # Checkpoints from the previous format stored complete strings with
+        # formatting placeholders. Only version 2 segment checkpoints are safe
+        # to resume; older checkpoints are ignored and rebuilt from the source.
         if resume and session_path.exists():
             try:
                 session = json.loads(session_path.read_text(encoding="utf-8"))
-                saved = session.get("translations", {})
+                saved = session.get("translated_segments", {})
                 if (
-                    session.get("source_hash") == source_hash
+                    session.get("format_version") == 2
+                    and session.get("source_hash") == source_hash
                     and isinstance(saved, dict)
-                    and set(saved) <= set(originals)
+                    and set(saved) <= set(segments)
                 ):
-                    translated = _validate_batch(
-                        {key: originals[key] for key in saved}, saved
-                    ) if saved else {}
+                    translated_segments = (
+                        _validate_batch(
+                            {key: segments[key] for key in saved}, saved
+                        ) if saved else {}
+                    )
             except (OSError, json.JSONDecodeError, AttributeError, AITranslationError):
-                translated = {}
+                translated_segments = {}
 
-        pending = [key for key in originals if key not in translated]
+        pending = [key for key in segments if key not in translated_segments]
         batches = [
             pending[index:index + batch_size]
             for index in range(0, len(pending), batch_size)
         ]
 
+        def completed_originals() -> int:
+            count = 0
+            for layout in layouts.values():
+                required = [
+                    value for kind, value in layout if kind == "text"
+                ]
+                if all(segment_id in translated_segments for segment_id in required):
+                    count += 1
+            return count
+
+        # Strings made only of protected tokens need no API call.
+        completed = completed_originals()
+        if not batches and not segments:
+            print(f"Переведено: {completed}/{len(originals)} (текстовых фрагментов нет)")
+
         for number, keys in enumerate(batches, start=1):
-            batch = {key: originals[key] for key in keys}
+            batch = {key: segments[key] for key in keys}
             result = self._translate_batch(batch)
-            translated.update(result)
+            translated_segments.update(result)
             checkpoint = {
+                "format_version": 2,
                 "source_file": str(input_path),
                 "source_hash": source_hash,
                 "model": self.model,
-                "translations": translated,
+                "translated_segments": translated_segments,
             }
             _atomic_write(
                 session_path,
                 json.dumps(checkpoint, ensure_ascii=False, indent=2) + "\n",
             )
+            completed = completed_originals()
             print(
                 f"Пакет {number}/{len(batches)} обработан. "
-                f"Переведено: {len(translated)}/{len(originals)}"
+                f"Переведено строк: {completed}/{len(originals)}"
             )
 
-        if set(translated) != set(originals):
+        final = _reassemble(layouts, translated_segments)
+        if set(final) != set(originals):
             raise AITranslationError("Внутренняя ошибка: переведены не все записи.")
-
-        final = _validate_batch(originals, translated)
         _atomic_write(
             output_path,
             json.dumps(final, ensure_ascii=False, indent=2) + "\n",
