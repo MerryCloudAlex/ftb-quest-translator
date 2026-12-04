@@ -1,4 +1,4 @@
-"""Command-line interface for extracting and restoring FTB Quests text."""
+"""Command-line interface for extracting, restoring and managing translations."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .extractor import ExtractionError, extract_file
 from .lexer import LexerError
+from .manager import TranslationManager
 from .restorer import RestorationError, restore_file
 
 
@@ -25,6 +26,9 @@ def build_parser() -> argparse.ArgumentParser:
     restore.add_argument("template", type=Path, help="Extracted template SNBT")
     restore.add_argument("translations", type=Path, help="Translated JSON file")
     restore.add_argument("-o", "--output", type=Path, required=True, help="Output SNBT path")
+
+    manage = commands.add_parser("manage", help="Start the interactive translation manager")
+    manage.add_argument("file", nargs="?", help="Optional SNBT file to open immediately")
     return parser
 
 
@@ -35,9 +39,11 @@ def main() -> int:
             template, translations = extract_file(args.file, args.output_dir)
             print(f"Template: {template}")
             print(f"Translations: {translations}")
-        else:
+        elif args.command == "restore":
             output = restore_file(args.template, args.translations, args.output)
             print(f"Restored file: {output}")
+        else:
+            return TranslationManager().run(args.file)
     except (OSError, UnicodeError, LexerError, ExtractionError, RestorationError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
