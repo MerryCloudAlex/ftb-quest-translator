@@ -33,7 +33,8 @@ def test_prepare_segments_and_reassemble_keep_tokens_exactly():
         "@1": (
             "Before [[FTB_FMT:&e]]Gold[[FTB_FMT:&r]] after "
             "[[FTB_TAG:{@pagebreak}]]"
-        )
+        ),
+        "@2": "  \\t  ",
     }
 
     segments, layouts = _prepare_segments(source)
@@ -53,6 +54,7 @@ def test_prepare_segments_and_reassemble_keep_tokens_exactly():
         "До [[FTB_FMT:&e]]золото[[FTB_FMT:&r]] после "
         "[[FTB_TAG:{@pagebreak}]]"
     )
+    assert restored["@2"] == "  \\t  "
 
 
 class FakeCompletions:
