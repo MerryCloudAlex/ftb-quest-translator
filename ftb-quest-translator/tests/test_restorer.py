@@ -33,5 +33,11 @@ def test_restore_rejects_missing_and_unknown_markers():
 
 def test_restore_rehydrates_protected_tokens():
     template = '{description: ["@1"]}'
-    translated = {"@1": "Make ⟦FMT:&e⟧one⟦FMT:&r⟧"}
+    translated = {"@1": "Make [[FTB_FMT:&e]]one[[FTB_FMT:&r]]"}
     assert restore_text(template, translated) == '{description: ["Make &eone&r"]}'
+
+
+def test_restore_rehydrates_parameterized_tags():
+    template = '{description: ["@1"]}'
+    translated = {"@1": "Collect [[FTB_TAG:{@item minecraft:oak_log}]]"}
+    assert restore_text(template, translated) == '{description: ["Collect {@item minecraft:oak_log}"]}'
