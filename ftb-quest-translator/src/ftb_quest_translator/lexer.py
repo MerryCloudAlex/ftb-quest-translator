@@ -1,7 +1,7 @@
 """Tokenizer for the SNBT-like files used by FTB Quests.
 
-The lexer deliberately keeps scalar values as text. It does not coerce numbers,
-booleans or resource identifiers, so their original spelling is not lost.
+Tokens retain source offsets so higher-level tools can patch only selected
+string contents without serializing or reformatting the original document.
 """
 from __future__ import annotations
 
@@ -29,6 +29,8 @@ class Token:
     offset: int
     line: int
     column: int
+    end_offset: int
+    quote: str | None = None
 
 
 class LexerError(ValueError):
@@ -57,7 +59,6 @@ class Lexer:
             if self.source[self.position].isspace():
                 self._advance()
                 continue
-            # FTB configuration files commonly contain C++-style comments.
             if self.source.startswith("//", self.position):
                 while self.position < len(self.source) and self.source[self.position] != "\n":
                     self._advance()
@@ -71,13 +72,14 @@ class Lexer:
         while self.position < len(self.source):
             char = self._advance()
             if char == quote:
-                return Token(TokenType.STRING, "".join(chars), offset, line, column)
+                return Token(
+                    TokenType.STRING, "".join(chars), offset, line, column,
+                    self.position, quote,
+                )
             if char == "\\":
                 if self.position >= len(self.source):
                     break
                 escaped = self._advance()
-                # SNBT uses backslash escaping. Preserve unknown escape pairs
-                # rather than silently changing user data.
                 if escaped in (quote, "\\"):
                     chars.append(escaped)
                 else:
@@ -89,12 +91,9 @@ class Lexer:
     def tokenize(self) -> list[Token]:
         tokens: list[Token] = []
         punctuation = {
-            "{": TokenType.LBRACE,
-            "}": TokenType.RBRACE,
-            "[": TokenType.LBRACKET,
-            "]": TokenType.RBRACKET,
-            ":": TokenType.COLON,
-            ",": TokenType.COMMA,
+            "{": TokenType.LBRACE, "}": TokenType.RBRACE,
+            "[": TokenType.LBRACKET, "]": TokenType.RBRACKET,
+            ":": TokenType.COLON, ",": TokenType.COMMA,
             ";": TokenType.SEMICOLON,
         }
         while self.position < len(self.source):
@@ -107,7 +106,7 @@ class Lexer:
                 tokens.append(self._read_string())
             elif char in punctuation:
                 self._advance()
-                tokens.append(Token(punctuation[char], char, offset, line, column))
+                tokens.append(Token(punctuation[char], char, offset, line, column, self.position))
             else:
                 chars: list[str] = []
                 while self.position < len(self.source):
@@ -119,8 +118,12 @@ class Lexer:
                     chars.append(self._advance())
                 if not chars:
                     raise LexerError(f"Unexpected character {char!r} at line {line}, column {column}")
-                tokens.append(Token(TokenType.ATOM, "".join(chars), offset, line, column))
-        tokens.append(Token(TokenType.EOF, "", len(self.source), self.line, self.column))
+                tokens.append(Token(
+                    TokenType.ATOM, "".join(chars), offset, line, column, self.position,
+                ))
+        tokens.append(Token(
+            TokenType.EOF, "", len(self.source), self.line, self.column, len(self.source),
+        ))
         return tokens
 
 
