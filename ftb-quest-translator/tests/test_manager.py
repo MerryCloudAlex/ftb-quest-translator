@@ -87,3 +87,9 @@ def test_changed_source_does_not_load_old_session(tmp_path):
 
     assert second.translations["@1"] == "Goodbye"
     assert second.edited == set()
+
+
+def test_next_starts_with_first_untranslated_entry(tmp_path):
+    manager, _, messages = make_manager(tmp_path, '{title: "First" subtitle: "Second"}')
+    manager.next_untranslated()
+    assert any("@1 [не переведено]" in message for message in messages)
