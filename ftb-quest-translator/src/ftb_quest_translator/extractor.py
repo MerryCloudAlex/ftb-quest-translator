@@ -9,6 +9,19 @@ from pathlib import Path
 from .lexer import Token, TokenType, tokenize
 
 TRANSLATABLE_FIELDS = frozenset({"description", "title", "subtitle"})
+# These subtrees contain technical metadata. A field named "title" or
+# "description" inside them is not necessarily player-facing quest text.
+NON_TRANSLATABLE_CONTAINERS = frozenset({
+    "reward", "rewards",
+    "dependency", "dependencies",
+    "item", "items", "icon", "icons",
+    "filter", "filters", "requirement", "requirements",
+    "condition", "conditions",
+    "tag", "nbt", "data",
+    "ingredient", "ingredients",
+    "input", "inputs", "output", "outputs",
+    "cost", "costs", "fluid", "fluids",
+})
 PAGEBREAK_MARKER = "{@pagebreak}"
 _FORMAT_CODE = re.compile(r"&[0-9a-fk-or]", re.IGNORECASE)
 _PROTECTED_TAG = re.compile(r"\{@[a-zA-Z0-9_]+\}")
@@ -60,17 +73,17 @@ class _Scanner:
             self.fail("Unexpected content after root value")
         return self.spans
 
-    def parse_value(self, field: str | None = None) -> None:
+    def parse_value(self, field: str | None = None, blocked: bool = False) -> None:
         token = self.current
         if token.type is TokenType.LBRACE:
-            self.parse_compound()
+            self.parse_compound(blocked)
             return
         if token.type is TokenType.LBRACKET:
-            self.parse_list(field)
+            self.parse_list(field, blocked)
             return
         if token.type is TokenType.STRING:
             self.advance()
-            if field in TRANSLATABLE_FIELDS and token.value and token.value != PAGEBREAK_MARKER:
+            if not blocked and field in TRANSLATABLE_FIELDS and token.value and token.value != PAGEBREAK_MARKER:
                 marker = f"@{len(self.spans) + 1}"
                 self.spans.append(TextSpan(
                     marker, token.value, token.offset + 1, token.end_offset - 1,
@@ -82,7 +95,7 @@ class _Scanner:
             return
         self.fail("Expected a value")
 
-    def parse_compound(self) -> None:
+    def parse_compound(self, blocked: bool = False) -> None:
         self.advance()
         while self.current.type is not TokenType.RBRACE:
             if self.current.type is TokenType.EOF:
@@ -94,14 +107,15 @@ class _Scanner:
             if self.current.type is not TokenType.COLON:
                 self.fail("Expected ':' after compound key")
             self.advance()
-            self.parse_value(key.value)
+            child_blocked = blocked or key.value.lower() in NON_TRANSLATABLE_CONTAINERS
+            self.parse_value(key.value, child_blocked)
             if self.current.type is TokenType.COMMA:
                 self.advance()
             elif self.current.type not in (TokenType.RBRACE, TokenType.ATOM, TokenType.STRING):
                 self.fail("Expected another compound field or '}'")
         self.advance()
 
-    def parse_list(self, field: str | None) -> None:
+    def parse_list(self, field: str | None, blocked: bool = False) -> None:
         self.advance()
         if (self.current.type is TokenType.ATOM
                 and self.current.value.upper() in {"B", "I", "L"}
@@ -121,7 +135,7 @@ class _Scanner:
                 self.advance()
                 continue
             before = self.position
-            self.parse_value(field)
+            self.parse_value(field, blocked)
             if self.position == before:
                 self.fail("Could not parse list element")
         self.advance()
