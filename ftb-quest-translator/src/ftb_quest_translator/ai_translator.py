@@ -13,7 +13,7 @@ from openai import OpenAI
 
 # These tokens are created by extractor.protect_formatting(). They are kept
 # entirely outside the text sent to the model and restored by this module.
-_PROTECTED_TOKEN = re.compile(r"\\[\\[FTB_(?:FMT|TAG):.*?\\]\\]")
+_PROTECTED_TOKEN = re.compile(r"\[\[FTB_(?:FMT|TAG):.*?\]\]")
 
 
 class AITranslationError(ValueError):
@@ -23,7 +23,7 @@ class AITranslationError(ValueError):
 def _atomic_write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(content, encoding="utf-8", newline="\\n")
+    temporary.write_text(content, encoding="utf-8", newline="\n")
     temporary.replace(path)
 
 
@@ -231,7 +231,7 @@ class DeepSeekTranslator:
         if not isinstance(originals, dict) or not originals:
             raise AITranslationError("Входной JSON должен быть непустым объектом.")
         for marker, value in originals.items():
-            if not isinstance(marker, str) or not re.fullmatch(r"@\\d+", marker):
+            if not isinstance(marker, str) or not re.fullmatch(r"@\d+", marker):
                 raise AITranslationError(f"Некорректный маркер: {marker!r}")
             if not isinstance(value, str):
                 raise AITranslationError(f"{marker}: исходное значение должно быть строкой.")
