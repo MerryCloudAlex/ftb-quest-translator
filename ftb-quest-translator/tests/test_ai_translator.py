@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pytest
@@ -5,26 +6,52 @@ import pytest
 from ftb_quest_translator.ai_translator import (
     AITranslationError,
     DeepSeekTranslator,
+    _prepare_segments,
+    _reassemble,
     _validate_batch,
 )
 
 
 def test_validate_batch_requires_exact_keys_and_strings():
     with pytest.raises(AITranslationError, match="Набор ключей"):
-        _validate_batch({"@1": "Hello"}, {"@2": "Привет"})
+        _validate_batch({"@1#part1": "Hello"}, {"@2#part1": "Привет"})
 
     with pytest.raises(AITranslationError, match="пустой"):
-        _validate_batch({"@1": "Hello"}, {"@1": ""})
+        _validate_batch({"@1#part1": "Hello"}, {"@1#part1": ""})
 
 
-def test_validate_batch_preserves_protected_tokens():
-    source = {"@1": "Use [[FTB_FMT:&e]]Gold[[FTB_FMT:&r]]"}
-    assert _validate_batch(
-        source, {"@1": "Используй [[FTB_FMT:&e]]золото[[FTB_FMT:&r]]"}
-    ) == {"@1": "Используй [[FTB_FMT:&e]]золото[[FTB_FMT:&r]]"}
+def test_validate_batch_rejects_tokens_returned_by_model():
+    with pytest.raises(AITranslationError, match="служебных маркеров"):
+        _validate_batch(
+            {"@1#part1": "Hello"},
+            {"@1#part1": "Привет [[FTB_FMT:&r]]"},
+        )
 
-    with pytest.raises(AITranslationError, match="маркеры изменены"):
-        _validate_batch(source, {"@1": "Используй золото"})
+
+def test_prepare_segments_and_reassemble_keep_tokens_exactly():
+    source = {
+        "@1": (
+            "Before [[FTB_FMT:&e]]Gold[[FTB_FMT:&r]] after "
+            "[[FTB_TAG:{@pagebreak}]]"
+        )
+    }
+
+    segments, layouts = _prepare_segments(source)
+
+    assert list(segments.values()) == ["Before ", "Gold", " after "]
+    assert all("[[FTB_" not in value for value in segments.values())
+
+    translated = {
+        "@1#part1": "До ",
+        "@1#part2": "золото",
+        "@1#part3": " после ",
+    }
+    restored = _reassemble(layouts, translated)
+
+    assert restored["@1"] == (
+        "До [[FTB_FMT:&e]]золото[[FTB_FMT:&r]] после "
+        "[[FTB_TAG:{@pagebreak}]]"
+    )
 
 
 class FakeCompletions:
@@ -34,6 +61,7 @@ class FakeCompletions:
     def create(self, **kwargs):
         self.calls.append(kwargs)
         payload = json.loads(kwargs["messages"][1]["content"].split("\n\n", 1)[1])
+        assert all("[[FTB_" not in value for value in payload.values())
         translated = {key: f"RU: {value}" for key, value in payload.items()}
         return type(
             "Response",
@@ -62,11 +90,14 @@ class FakeClient:
         self.chat = type("Chat", (), {"completions": self.completions})()
 
 
-def test_translate_file_batches_and_writes_result(tmp_path):
+def test_translate_file_batches_plain_fragments_and_restores_tokens(tmp_path):
     source = tmp_path / "source.json"
     output = tmp_path / "translations" / "sample.ru.json"
     source.write_text(
-        json.dumps({"@1": "One", "@2": "Two", "@3": "Three"}),
+        json.dumps({
+            "@1": "One [[FTB_FMT:&e]]Gold[[FTB_FMT:&r]]",
+            "@2": "Two",
+        }),
         encoding="utf-8",
     )
     client = FakeClient()
@@ -78,27 +109,31 @@ def test_translate_file_batches_and_writes_result(tmp_path):
 
     assert result == output
     assert json.loads(output.read_text(encoding="utf-8")) == {
-        "@1": "RU: One",
+        "@1": "RU: One [[FTB_FMT:&e]]RU: Gold[[FTB_FMT:&r]]",
         "@2": "RU: Two",
-        "@3": "RU: Three",
     }
     assert len(client.completions.calls) == 2
     assert not (output.parent / ".sessions" / "sample.ru.ai.json").exists()
 
 
-def test_resume_uses_valid_checkpoint(tmp_path):
+def test_resume_uses_valid_segment_checkpoint(tmp_path):
     source = tmp_path / "source.json"
     output = tmp_path / "translations" / "sample.ru.json"
-    source.write_text(json.dumps({"@1": "One", "@2": "Two"}), encoding="utf-8")
+    raw = json.dumps({
+        "@1": "One [[FTB_FMT:&e]]Gold[[FTB_FMT:&r]]",
+        "@2": "Two",
+    })
+    source.write_text(raw, encoding="utf-8")
     session = output.parent / ".sessions" / "sample.ru.ai.json"
     session.parent.mkdir(parents=True)
-    import hashlib
-
-    raw = source.read_text(encoding="utf-8")
     session.write_text(
         json.dumps({
+            "format_version": 2,
             "source_hash": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
-            "translations": {"@1": "Первый"},
+            "translated_segments": {
+                "@1#part1": "Первый ",
+                "@1#part2": "золото",
+            },
         }),
         encoding="utf-8",
     )
@@ -108,8 +143,29 @@ def test_resume_uses_valid_checkpoint(tmp_path):
     translator.translate_file(source, output, batch_size=1, resume=True)
 
     result = json.loads(output.read_text(encoding="utf-8"))
-    assert result == {"@1": "Первый", "@2": "RU: Two"}
+    assert result == {
+        "@1": "Первый [[FTB_FMT:&e]]золото[[FTB_FMT:&r]]",
+        "@2": "RU: Two",
+    }
     assert len(client.completions.calls) == 1
+
+
+def test_token_only_string_does_not_call_api(tmp_path):
+    source = tmp_path / "source.json"
+    output = tmp_path / "translations" / "sample.ru.json"
+    source.write_text(
+        json.dumps({"@1": "[[FTB_TAG:{@pagebreak}]]"}),
+        encoding="utf-8",
+    )
+    client = FakeClient()
+    translator = DeepSeekTranslator(api_key="test-key", client=client)
+
+    translator.translate_file(source, output)
+
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "@1": "[[FTB_TAG:{@pagebreak}]]"
+    }
+    assert client.completions.calls == []
 
 
 def test_rejects_invalid_batch_size(tmp_path):
