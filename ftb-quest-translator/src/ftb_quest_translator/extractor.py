@@ -28,9 +28,9 @@ _PROTECTED_TAG = re.compile(r"\{@[^{}]*\}")
 
 
 def protect_formatting(value: str) -> str:
-    """Replace Minecraft formatting codes and inline tags with visible sentinels."""
-    value = _FORMAT_CODE.sub(lambda match: f"⟦FMT:{match.group(0)}⟧", value)
-    return _PROTECTED_TAG.sub(lambda match: f"⟦TAG:{match.group(0)}⟧", value)
+    """Replace Minecraft formatting codes and inline tags with ASCII sentinels."""
+    value = _FORMAT_CODE.sub(lambda match: f"[[FTB_FMT:{match.group(0)}]]", value)
+    return _PROTECTED_TAG.sub(lambda match: f"[[FTB_TAG:{match.group(0)}]]", value)
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,8 +92,8 @@ class _Scanner:
             return
         if token.type is TokenType.ATOM:
             self.advance()
-            # Unquoted resource identifiers may contain colons, for example
-            # minecraft:iron_ingot. Do not mistake those colons for key separators.
+            # Unquoted resource identifiers may contain colons, e.g.
+            # minecraft:iron_ingot. Do not mistake these colons for key separators.
             while (self.current.type is TokenType.COLON
                    and self.tokens[self.position + 1].type is TokenType.ATOM):
                 self.advance()
