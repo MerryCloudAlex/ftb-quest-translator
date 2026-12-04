@@ -18,9 +18,10 @@ Technical fields such as IDs, dependencies, item data, rewards and coordinates
 are not extracted.
 
 Minecraft formatting codes such as `&e` and `&r`, plus inline tags such as
-`{@pagebreak}`, are represented by visible protected tokens in the JSON file.
-Do not remove or edit those tokens. They are restored to their original form
-when the translated file is rebuilt.
+`{@item minecraft:oak_log}`, are represented by ASCII protected tokens in
+the JSON file, for example `[[FTB_FMT:&e]]` and
+`[[FTB_TAG:{@item minecraft:oak_log}]]`. Do not remove or edit these tokens.
+They are restored to their original form when the translated file is rebuilt.
 
 ## Requirements
 
@@ -94,5 +95,5 @@ It is not a general-purpose SNBT validator. Test it against a copy of the
 target modpack's quest file before using generated output in a world.
 
 The first version protects common Minecraft formatting codes (`&0`–`&f`,
-style codes and reset) and simple inline tags. Add new translatable field names
+style codes and reset) and inline SNBT tags. Add new translatable field names
 only after confirming their meaning in real FTB Quests files.
