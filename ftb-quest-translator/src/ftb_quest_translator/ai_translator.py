@@ -82,6 +82,9 @@ def _prepare_segments(
             nonlocal part_number
             if not chunk:
                 return
+            if not chunk.strip():
+                layout.append(("literal", chunk))
+                return
 
             leading_length = len(chunk) - len(chunk.lstrip())
             trailing_length = len(chunk) - len(chunk.rstrip())
