@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ftb-quest-translator"
-version = "0.2.0"
+version = "0.3.0"
 description = "Safe extraction and translation tooling for FTB Quests SNBT files"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,6 +15,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 ftb-quest-translator = "ftb_quest_translator.cli:main"
+ftb-quest-manager = "ftb_quest_translator.manager:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
