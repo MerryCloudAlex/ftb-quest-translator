@@ -18,7 +18,7 @@ def test_extract_only_allowlisted_fields_and_keep_layout():
     assert translations == {
         "@1": "Quest title",
         "@2": "First paragraph",
-        "@3": "Create ⟦FMT:&e⟧one⟦FMT:&r⟧ machine",
+        "@3": "Create [[FTB_FMT:&e]]one[[FTB_FMT:&r]] machine",
     }
     assert 'title: "@1"' in template
     assert '"DO_NOT_TOUCH"' in template
@@ -58,7 +58,7 @@ def test_extract_protects_parameterized_tags_and_keeps_resource_ids():
     template, translations = extract_text(source)
 
     assert translations == {
-        "@1": "Collect ⟦TAG:{@item minecraft:oak_log}⟧",
+        "@1": "Collect [[FTB_TAG:{@item minecraft:oak_log}]]",
         "@2": "Quest title",
         "@3": "Task title",
     }
