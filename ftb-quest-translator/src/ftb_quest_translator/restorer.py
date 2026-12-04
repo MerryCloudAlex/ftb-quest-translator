@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from .extractor import _escape_snbt_content
 from .lexer import TokenType, tokenize
+
+
+_PROTECTED = re.compile(r"⟦(?:FMT|TAG):(.*?)⟧")
 
 
 class RestorationError(ValueError):
