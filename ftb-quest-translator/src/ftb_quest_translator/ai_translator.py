@@ -284,7 +284,10 @@ class DeepSeekTranslator:
                 "source_file": str(input_path),
                 "source_hash": source_hash,
                 "model": self.model,
-                "translated_segments": translated_segments,
+                "translated_segments": {
+                    key: value for key, value in translated_segments.items()
+                    if segments[key].strip()
+                },
             }
             _atomic_write(
                 session_path,
