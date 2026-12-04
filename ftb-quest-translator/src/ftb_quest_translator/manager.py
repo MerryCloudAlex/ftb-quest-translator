@@ -86,7 +86,7 @@ class TranslationManager:
         self.originals = originals
         self.translations = dict(originals)
         self.edited = set()
-        self.current_index = 0
+        self.current_index = -1
         safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", path.stem)
         self.session_path = (
             self.project_dir / "translations" / ".sessions"
@@ -139,7 +139,7 @@ class TranslationManager:
             if not keys:
                 self.output("Записей нет.")
                 return
-            marker = keys[min(self.current_index, len(keys) - 1)]
+            marker = keys[max(0, min(self.current_index, len(keys) - 1))]
         if marker not in self.originals:
             raise ManagerError(f"Неизвестный маркер: {marker}")
         self.current_index = keys.index(marker)
