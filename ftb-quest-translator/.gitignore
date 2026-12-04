@@ -1,1 +1,4 @@
 #biba
+
+# Temporary translation sessions are local recovery data.
+/translations/.sessions/
