@@ -54,6 +54,14 @@ class Parser:
             raise ParseError(message, self.current)
         return self._advance()
 
+    def _is_compound_key_start(self) -> bool:
+        """Return whether the next tokens can begin a key:value pair."""
+        return (
+            self.current.type in (TokenType.STRING, TokenType.ATOM)
+            and self.position + 1 < len(self.tokens)
+            and self.tokens[self.position + 1].type is TokenType.COLON
+        )
+
     def parse(self) -> Value:
         value = self._parse_value()
         if self.current.type is not TokenType.EOF:
@@ -79,13 +87,25 @@ class Parser:
             if key in result:
                 raise ParseError(f"Duplicate compound key {key!r}", self.current)
             result[key] = self._parse_value()
+
             if self.current.type is TokenType.RBRACE:
                 self._advance()
                 return result
-            self._expect(TokenType.COMMA, "Expected ',' or '}' in compound")
-            if self.current.type is TokenType.RBRACE:
+
+            # Standard SNBT uses commas. FTB Quests files also commonly
+            # separate compound fields by whitespace/newlines alone.
+            if self.current.type is TokenType.COMMA:
                 self._advance()
-                return result
+                if self.current.type is TokenType.RBRACE:
+                    self._advance()
+                    return result
+                continue
+
+            # Without a comma, accept only an unambiguous next key:value pair.
+            if self._is_compound_key_start():
+                continue
+
+            raise ParseError("Expected ',', another compound key, or '}'", self.current)
 
     def _parse_list(self) -> Value:
         self._expect(TokenType.LBRACKET, "Expected '['")
@@ -112,14 +132,27 @@ class Parser:
             self._advance()
             return values
         while True:
-            values.append(self._parse_value())
+            value = self._parse_value()
+            values.append(value)
+
             if self.current.type is TokenType.RBRACKET:
                 self._advance()
                 return values
-            self._expect(TokenType.COMMA, "Expected ',' or ']' in list")
-            if self.current.type is TokenType.RBRACKET:
+
+            if self.current.type is TokenType.COMMA:
                 self._advance()
-                return values
+                if self.current.type is TokenType.RBRACKET:
+                    self._advance()
+                    return values
+                continue
+
+            # FTB Quests serializes lists of compounds without commas between
+            # adjacent objects. Keep this exception narrow: scalar list items
+            # and mixed/ambiguous sequences still require standard commas.
+            if isinstance(value, dict) and self.current.type is TokenType.LBRACE:
+                continue
+
+            raise ParseError("Expected ',' or ']' in list", self.current)
 
     def _parse_atom(self) -> Scalar:
         token = self._expect(TokenType.ATOM, "Expected a scalar value")
