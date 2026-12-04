@@ -30,7 +30,7 @@ def restore_text(template: str, translations: dict[str, str]) -> str:
 
     expected, supplied = set(markers), set(translations)
     missing = sorted(expected - supplied, key=lambda x: int(x[1:]))
-    extra = sorted(supplied - expected, key=lambda x: int(x[1:]) if x[1:].isdigit() else x)
+    extra = sorted(supplied - expected, key=lambda x: (not x[1:].isdigit(), int(x[1:]) if x[1:].isdigit() else x))
     if missing or extra:
         details = []
         if missing:
