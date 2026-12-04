@@ -47,7 +47,8 @@ def main() -> int:
             print(f"Template: {template}")
             print(f"Translations: {translations}")
         elif args.command == "translate":
-            output = args.output or Path("translations") / f"{args.file.stem}.ru.json"
+            output_stem = args.file.stem.removesuffix(".translation")
+            output = args.output or Path("translations") / f"{output_stem}.ru.json"
             translator = DeepSeekTranslator()
             print(f"Модель: {translator.model}")
             print(f"Входной файл: {args.file}")
