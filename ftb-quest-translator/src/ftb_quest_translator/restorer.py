@@ -46,6 +46,7 @@ def restore_text(template: str, translations: dict[str, str]) -> str:
         value = translations[marker]
         if not isinstance(value, str):
             raise RestorationError(f"Translation for {marker} must be a string")
+        value = _PROTECTED.sub(lambda match: match.group(1), value)
         result = result[:start] + _escape_snbt_content(value, quote) + result[end:]
     return result
 
