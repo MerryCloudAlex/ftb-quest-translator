@@ -1,62 +1,46 @@
-"""Command-line entry point for inspecting SNBT files."""
+"""Command-line interface for extracting and restoring FTB Quests text."""
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
-from typing import Any
 
+from .extractor import ExtractionError, extract_file
 from .lexer import LexerError
-from .parser import ParseError, Scalar, TypedArray, parse_snbt
-
-
-def _to_json(value: Any) -> Any:
-    if isinstance(value, Scalar):
-        return {"type": "scalar", "value": value.value, "quoted": value.quoted}
-    if isinstance(value, TypedArray):
-        return {
-            "type": "typed_array",
-            "element_type": value.element_type,
-            "values": [_to_json(item) for item in value.values],
-        }
-    if isinstance(value, dict):
-        return {key: _to_json(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [_to_json(item) for item in value]
-    raise TypeError(f"Unsupported parsed value: {type(value).__name__}")
+from .restorer import RestorationError, restore_file
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ftb-quest-translator",
-        description="Parse and inspect an FTB Quests SNBT file.",
+        description="Extract and restore player-facing text in FTB Quests SNBT files.",
     )
-    parser.add_argument("file", type=Path, help="Path to an SNBT file")
-    parser.add_argument(
-        "--compact", action="store_true",
-        help="Print compact JSON instead of indented JSON",
-    )
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    extract = commands.add_parser("extract", help="Create a marker template and translation JSON")
+    extract.add_argument("file", type=Path, help="Source SNBT file")
+    extract.add_argument("-o", "--output-dir", type=Path, help="Output directory")
+
+    restore = commands.add_parser("restore", help="Restore translations into an SNBT template")
+    restore.add_argument("template", type=Path, help="Extracted template SNBT")
+    restore.add_argument("translations", type=Path, help="Translated JSON file")
+    restore.add_argument("-o", "--output", type=Path, required=True, help="Output SNBT path")
     return parser
 
 
 def main() -> int:
     args = build_parser().parse_args()
     try:
-        source = args.file.read_text(encoding="utf-8-sig")
-        parsed = parse_snbt(source)
-    except OSError as exc:
-        print(f"Cannot read {args.file}: {exc}", file=sys.stderr)
-        return 2
-    except (LexerError, ParseError) as exc:
-        print(f"Invalid SNBT in {args.file}: {exc}", file=sys.stderr)
+        if args.command == "extract":
+            template, translations = extract_file(args.file, args.output_dir)
+            print(f"Template: {template}")
+            print(f"Translations: {translations}")
+        else:
+            output = restore_file(args.template, args.translations, args.output)
+            print(f"Restored file: {output}")
+    except (OSError, UnicodeError, LexerError, ExtractionError, RestorationError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
         return 1
-
-    print(json.dumps(
-        _to_json(parsed),
-        ensure_ascii=False,
-        indent=None if args.compact else 2,
-    ))
     return 0
 
 
