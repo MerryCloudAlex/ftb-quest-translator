@@ -38,8 +38,9 @@ def test_prepare_segments_and_reassemble_keep_tokens_exactly():
 
     segments, layouts = _prepare_segments(source)
 
-    assert list(segments.values()) == ["Before ", "Gold", " after "]
+    assert list(segments.values()) == ["Before", "Gold", "after"]
     assert all("[[FTB_" not in value for value in segments.values())
+    assert all(value == value.strip() for value in segments.values())
 
     translated = {
         "@1#part1": "До ",
