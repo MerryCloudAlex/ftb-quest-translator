@@ -1,0 +1,16 @@
+{
+    title: "The First Steps",
+    id: "0123ABCD",
+    icon: "minecraft:crafting_table",
+    description: [
+        "Welcome to the modpack!",
+        "Collect {@item minecraft:oak_log} to begin."
+    ],
+    rewards: [
+        { type: "item", id: "minecraft:bread", count: 4 }
+    ],
+    coordinates: [I; 1, 2, 3],
+    enabled: true,
+    // This comment must be ignored by the parser.
+    progress: 1.0d
+}
