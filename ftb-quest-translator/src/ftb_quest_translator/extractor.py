@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -9,6 +10,14 @@ from .lexer import Token, TokenType, tokenize
 
 TRANSLATABLE_FIELDS = frozenset({"description", "title", "subtitle"})
 PAGEBREAK_MARKER = "{@pagebreak}"
+_FORMAT_CODE = re.compile(r"&[0-9a-fk-or]", re.IGNORECASE)
+_PROTECTED_TAG = re.compile(r"\\{@[a-zA-Z0-9_]+\\}")
+
+
+def protect_formatting(value: str) -> str:
+    """Replace Minecraft formatting codes and inline tags with visible sentinels."""
+    value = _FORMAT_CODE.sub(lambda match: f"⟦FMT:{match.group(0)}⟧", value)
+    return _PROTECTED_TAG.sub(lambda match: f"⟦TAG:{match.group(0)}⟧", value)
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,7 +142,7 @@ def extract_text(source: str) -> tuple[str, dict[str, str]]:
     template = source
     for span in reversed(spans):
         template = template[:span.content_start] + span.marker + template[span.content_end:]
-    return template, {span.marker: span.value for span in spans}
+    return template, {span.marker: protect_formatting(span.value) for span in spans}
 
 
 def extract_file(source_path: Path, output_dir: Path | None = None) -> tuple[Path, Path]:
