@@ -11,7 +11,7 @@ from .lexer import Token, TokenType, tokenize
 TRANSLATABLE_FIELDS = frozenset({"description", "title", "subtitle"})
 PAGEBREAK_MARKER = "{@pagebreak}"
 _FORMAT_CODE = re.compile(r"&[0-9a-fk-or]", re.IGNORECASE)
-_PROTECTED_TAG = re.compile(r"\\{@[a-zA-Z0-9_]+\\}")
+_PROTECTED_TAG = re.compile(r"\{@[a-zA-Z0-9_]+\}")
 
 
 def protect_formatting(value: str) -> str:
