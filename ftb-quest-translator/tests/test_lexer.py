@@ -18,5 +18,6 @@ def test_comment_is_skipped():
 
 
 def test_unterminated_string_has_location():
-    with pytest.raises(LexerError, match="line 1, column 2"):
+    # The opening quote is at column 3: '{' (1), space (2), '"' (3).
+    with pytest.raises(LexerError, match="line 1, column 3"):
         tokenize('{ "oops}')
