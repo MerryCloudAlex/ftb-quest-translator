@@ -1,0 +1,3 @@
+[console_scripts]
+ftb-quest-manager = ftb_quest_translator.manager:main
+ftb-quest-translator = ftb_quest_translator.cli:main

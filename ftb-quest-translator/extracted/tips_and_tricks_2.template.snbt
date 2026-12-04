@@ -1,0 +1,765 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "tips_and_tricks_2"
+	group: "288DA1F92F7C0A7A"
+	icon: "gtceu:computer_monitor_cover"
+	id: "6049B9A595052948"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["03DBF1961AE21C76"]
+			description: [
+				"@1"
+				""
+				"@2"
+				"{@pagebreak}"
+				"@3"
+				""
+				"@4"
+				""
+				"@5"
+				"{@pagebreak}"
+				"@6"
+				""
+				"@7"
+				"{@pagebreak}"
+				"@8"
+			]
+			icon: "gtceu:steam_machine_casing"
+			id: "7FB2D6C9A3763A47"
+			size: 0.75d
+			subtitle: "@9"
+			tasks: [{
+				id: "488F188E55E06B11"
+				type: "checkmark"
+			}]
+			title: "@10"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E186F9C57155BFA"]
+			description: [
+				"@11"
+				""
+				"@12"
+				""
+				"@13"
+				""
+				"@14"
+				"{@pagebreak}"
+				"@15"
+				""
+				"@16"
+				"@17"
+				""
+				"@18"
+				""
+				"@19"
+				""
+				"@20"
+				"@21"
+				"@22"
+				"@23"
+				"{@pagebreak}"
+				"@24"
+				""
+				"@25"
+				"{@pagebreak}"
+				"@26"
+				""
+				"@27"
+				"{@pagebreak}"
+				"@28"
+				""
+				"@29"
+				"{@pagebreak}"
+				"@30"
+				""
+				"@31"
+				""
+				"@32"
+			]
+			icon: "gtceu:lv_battery_hull"
+			id: "61FED75EFA6555EC"
+			size: 0.66d
+			tasks: [{
+				id: "10F1D268436EA85C"
+				type: "checkmark"
+			}]
+			title: "@33"
+			x: 0.99d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E186F9C57155BFA"]
+			description: [
+				"@34"
+				""
+				"@35"
+				""
+				"@36"
+				"{@pagebreak}"
+				"@37"
+				""
+				"@38"
+				"{@pagebreak}"
+				"@39"
+				""
+				"@40"
+				"{@pagebreak}"
+				"@41"
+				"{@pagebreak}"
+				"@42"
+			]
+			icon: "gtceu:copper_double_cable"
+			id: "0F2A7F519B3C67FB"
+			size: 0.75d
+			tasks: [{
+				id: "41F15814196EECFC"
+				title: "@43"
+				type: "checkmark"
+			}]
+			x: 1.98d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B0FF43022F6C2EC"]
+			description: [
+				"@44"
+				""
+				"@45"
+				""
+				"@46"
+				""
+				"@47"
+				""
+				"@48"
+				"{@pagebreak}"
+				"@49"
+				""
+				"@50"
+				""
+				"@51"
+			]
+			icon: "gtceu:ulv_transformer_2a"
+			id: "2BE355672E638CF2"
+			size: 0.66d
+			tasks: [{
+				id: "7D5CFA20478CB9C8"
+				title: "@52"
+				type: "checkmark"
+			}]
+			x: 2.97d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BE0349B8F3890D3"]
+			description: [
+				"@53"
+				""
+				"@54"
+				""
+				"@55"
+				"{@pagebreak}"
+				"@56"
+				""
+				"@57"
+				"{@pagebreak}"
+				"@58"
+				""
+				"@59"
+				"@60"
+				"@61"
+				""
+				"@62"
+			]
+			icon: "minecraft:clock"
+			id: "54DE75E97153E455"
+			size: 0.75d
+			tasks: [{
+				id: "5E35ABFDCB703A38"
+				title: "@63"
+				type: "checkmark"
+			}]
+			x: 3.96d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2FC7B1E867E4194E"]
+			description: [
+				"@64"
+				""
+				"@65"
+				"{@pagebreak}"
+				"@66"
+				""
+				"@67"
+				""
+				"@68"
+				"{@pagebreak}"
+				"@69"
+				""
+				"@70"
+				""
+				"@71"
+			]
+			icon: "gtceu:heatproof_machine_casing"
+			id: "1647E0C649E2131C"
+			size: 0.66d
+			subtitle: "@72"
+			tasks: [{
+				id: "4C9F42B0E4A2E0DB"
+				title: "@73"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.99d
+		}
+		{
+			dependencies: ["2FC7B1E867E4194E"]
+			description: [
+				"@74"
+				""
+				"@75"
+				""
+				"@76"
+				"{@pagebreak}"
+				"@77"
+				""
+				"@78"
+				""
+				"@79"
+			]
+			icon: "gtceu:robust_machine_casing"
+			id: "331F2C12C652D268"
+			size: 0.75d
+			subtitle: "@80"
+			tasks: [{
+				id: "1E55AB139D9E3539"
+				title: "@81"
+				type: "checkmark"
+			}]
+			title: "@82"
+			x: 0.99d
+			y: 0.99d
+		}
+		{
+			dependencies: ["2FC7B1E867E4194E"]
+			description: [
+				"@83"
+				"{@pagebreak}"
+				"@84"
+				""
+				"@85"
+				"{@pagebreak}"
+				"@86"
+				"{@pagebreak}"
+				"@87"
+				""
+				"@88"
+			]
+			id: "6644AAD403127EFB"
+			size: 0.66d
+			tasks: [{
+				id: "3FF4710150014FB0"
+				item: "gtceu:maintenance_hatch"
+				type: "item"
+			}]
+			title: "@89"
+			x: 1.98d
+			y: 0.99d
+		}
+		{
+			dependencies: ["1646BF9194100E57"]
+			description: [
+				"@90"
+				""
+				"@91"
+				"{@pagebreak}"
+				"@92"
+				"{@pagebreak}"
+				"@93"
+				""
+				"@94"
+				"@95"
+				"{@pagebreak}"
+				"@96"
+				""
+				"@97"
+				""
+				"@98"
+				""
+				"@99"
+				"{@pagebreak}"
+				"@100"
+				""
+				"@101"
+				""
+				"@102"
+			]
+			icon: "gtceu:tritanium_coil_block"
+			id: "6C8789A7B8946CFF"
+			size: 0.75d
+			tasks: [{
+				id: "3434AF20FA598211"
+				title: "@103"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2FC7B1E867E4194E"]
+			description: [
+				"@104"
+				""
+				"@105"
+				""
+				"@106"
+				"{@pagebreak}"
+				"@107"
+				"{@pagebreak}"
+				"@108"
+				""
+				"@109"
+			]
+			id: "20B98506962B8B17"
+			size: 0.66d
+			tasks: [{
+				id: "1FEB8E12A60DE853"
+				item: "gtceu:lv_muffler_hatch"
+				type: "item"
+			}]
+			title: "@110"
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2FC7B1E867E4194E"]
+			description: [
+				"@111"
+				""
+				"@112"
+				"{@pagebreak}"
+				"@113"
+			]
+			id: "5F320AFEF6F41AAF"
+			size: 0.75d
+			tasks: [{
+				count: 2L
+				id: "692DAFF49E94F293"
+				item: "gtceu:lv_energy_input_hatch"
+				type: "item"
+			}]
+			title: "@114"
+			x: 5.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2FC7B1E867E4194E"]
+			description: [
+				"@115"
+				""
+				"@116"
+				""
+				"@117"
+			]
+			icon: "gtceu:lv_input_bus"
+			id: "0C09F89291D29EF8"
+			size: 0.66d
+			tasks: [
+				{
+					id: "20525743B089148E"
+					item: "gtceu:lv_input_bus"
+					type: "item"
+				}
+				{
+					id: "1BAD5A4B4E0EA120"
+					item: "gtceu:lv_output_bus"
+					type: "item"
+				}
+			]
+			title: "@118"
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["3568BC9742092FC5"]
+			description: [
+				"@119"
+				""
+				"@120"
+				""
+				"@121"
+				""
+				"@122"
+				""
+				"@123"
+				"{@pagebreak}"
+				"@124"
+				""
+				"@125"
+				""
+				"@126"
+				""
+				"@127"
+				""
+				"@128"
+				"{@pagebreak}"
+				"@129"
+				""
+				"@130"
+				""
+				"@131"
+				""
+				"@132"
+				"{@pagebreak}"
+				"@133"
+				""
+				"@134"
+				""
+				"@135"
+			]
+			icon: "gtceu:cleanroom"
+			id: "1E5EFC5880605DD4"
+			size: 0.75d
+			tasks: [{
+				id: "315F143FB070D17F"
+				title: "@136"
+				type: "checkmark"
+			}]
+			title: "@137"
+			x: 0.0d
+			y: 1.98d
+		}
+		{
+			dependencies: ["77B7B1EDD19831E0"]
+			description: [
+				"@138"
+				""
+				"@139"
+				""
+				"@140"
+				"{@pagebreak}"
+				"@141"
+				""
+				"@142"
+				""
+				"@143"
+			]
+			icon: "gtceu:assembly_line"
+			id: "2C70E297DBE3BDF2"
+			size: 0.66d
+			tasks: [{
+				id: "0CC1BD3E61E14F18"
+				type: "checkmark"
+			}]
+			title: "@144"
+			x: 0.99d
+			y: 1.98d
+		}
+		{
+			dependencies: ["77B7B1EDD19831E0"]
+			description: [
+				"@145"
+				""
+				"@146"
+				"{@pagebreak}"
+				"@147"
+				"{@pagebreak}"
+				"@148"
+				""
+				"@149"
+			]
+			icon: "gtceu:data_orb"
+			id: "6DA28F169CED9C7D"
+			size: 0.75d
+			subtitle: "@150"
+			tasks: [{
+				id: "5626378FBFA6241A"
+				title: "@151"
+				type: "checkmark"
+			}]
+			x: 1.98d
+			y: 1.98d
+		}
+		{
+			dependencies: ["188A8C3DD38C2762"]
+			description: [
+				"@152"
+				""
+				"@153"
+				""
+				"@154"
+				""
+				"@155"
+				"{@pagebreak}"
+				"@156"
+				"{@pagebreak}"
+				"@157"
+				""
+				"@158"
+				""
+				"@159"
+				""
+				"@160"
+				"{@pagebreak}"
+				"@161"
+				""
+				"@162"
+				""
+				"@163"
+				""
+				"@164"
+				""
+				"@165"
+				"{@pagebreak}"
+				"@166"
+				""
+				"@167"
+				""
+				"@168"
+				""
+				"@169"
+				"{@pagebreak}"
+				"@170"
+				""
+				"@171"
+				""
+				"@172"
+				""
+				"@173"
+				"{@pagebreak}"
+				"@174"
+				""
+				"@175"
+				""
+				"@176"
+				""
+				"@177"
+				"{@pagebreak}"
+				"@178"
+				""
+				"@179"
+				""
+				"@180"
+				""
+				"@181"
+			]
+			icon: {
+				Count: 1
+				id: "gtceu:turbine_rotor"
+				tag: {
+					GT.PartStats: {
+						Material: "aluminium"
+					}
+				}
+			}
+			id: "1366981BD8CD98E1"
+			size: 0.75d
+			tasks: [{
+				id: "2E9A0EE7DBA81C4D"
+				title: "@182"
+				type: "checkmark"
+			}]
+			x: 3.97d
+			y: 1.98d
+		}
+		{
+			dependencies: ["3B2D2C47BEBCFFA7"]
+			description: [
+				"@183"
+				"{@pagebreak}"
+				"@184"
+				"{@pagebreak}"
+				"@185"
+				"{@pagebreak}"
+				"@186"
+				"@187"
+			]
+			icon: "gtceu:mega_blast_furnace"
+			id: "57DE7059D524FAE9"
+			size: 0.66d
+			tasks: [{
+				id: "7E9FB8A674944C72"
+				title: "@188"
+				type: "checkmark"
+			}]
+			x: 4.95d
+			y: 1.98d
+		}
+		{
+			dependencies: ["3B2D2C47BEBCFFA7"]
+			description: [
+				"@189"
+				""
+				"@190"
+				""
+				"@191"
+				""
+				"@192"
+			]
+			icon: "gtceu:zpm_parallel_hatch"
+			id: "255929EB845E200D"
+			size: 0.75d
+			tasks: [{
+				id: "71990F9CE8E29F73"
+				type: "checkmark"
+			}]
+			title: "@193"
+			x: 5.94d
+			y: 1.98d
+		}
+		{
+			dependencies: ["7813F183681E0342"]
+			description: [
+				"@194"
+				""
+				"@195"
+				"{@pagebreak}"
+				"@196"
+				""
+				"@197"
+				""
+				"@198"
+				""
+				"@199"
+				""
+				"@200"
+				""
+				"@201"
+				"{@pagebreak}"
+				"@202"
+				""
+				"@203"
+				"{@pagebreak}"
+				"@204"
+				""
+				"@205"
+				"{@pagebreak}"
+				"@206"
+				"{@pagebreak}"
+				"@207"
+			]
+			icon: "gtceu:crushed_redstone_ore"
+			id: "189612F2C7C60E81"
+			rewards: [
+				{
+					count: 16
+					id: "6B12F2544F281A32"
+					item: "gtceu:iron_ore"
+					type: "item"
+				}
+				{
+					count: 32
+					id: "00CB754FC48F6203"
+					item: "gtceu:chalcopyrite_ore"
+					type: "item"
+				}
+			]
+			size: 0.66d
+			tasks: [
+				{
+					id: "26D2F1DD581B726D"
+					item: "gtceu:crushed_redstone_ore"
+					type: "item"
+				}
+				{
+					id: "48BC67DA4DD081A6"
+					item: "gtceu:pure_redstone_dust"
+					type: "item"
+				}
+			]
+			title: "@208"
+			x: 4.95d
+			y: 0.0d
+		}
+		{
+			dependencies: ["724FB950CC472BB4"]
+			description: [
+				"@209"
+				""
+				"@210"
+				"@211"
+				"@212"
+				"@213"
+				"@214"
+				"@215"
+				"@216"
+				"{@pagebreak}"
+				"@217"
+				""
+				"@218"
+				"@219"
+				"@220"
+				"@221"
+				"@222"
+				"@223"
+				"{@pagebreak}"
+				"@224"
+				""
+				"@225"
+				""
+				"@226"
+				"{@pagebreak}"
+				"@227"
+				""
+				"@228"
+				""
+				"@229"
+				""
+				"@230"
+				"{@pagebreak}"
+				"@231"
+				""
+				"@232"
+				""
+				"@233"
+				""
+				"@234"
+				"{@pagebreak}"
+				"@235"
+				""
+				"@236"
+				""
+				"@237"
+				"{@pagebreak}"
+				"@238"
+				""
+				"@239"
+			]
+			icon: "gtceu:crushed_diamond_ore"
+			id: "7FCFE4C40837CF5E"
+			size: 0.75d
+			subtitle: "@240"
+			tasks: [{
+				id: "36276D923D83323C"
+				title: "@241"
+				type: "checkmark"
+			}]
+			x: 5.94d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5AD9884E7BFB2510"]
+			description: ["@242"]
+			icon: "gtceu:cyan_dye_spray_can"
+			id: "57EC19AF87A32930"
+			size: 0.66d
+			subtitle: "@243"
+			tasks: [{
+				id: "5F4FB0D81F0772F9"
+				title: "@244"
+				type: "checkmark"
+			}]
+			title: "@245"
+			x: 3.0d
+			y: 1.98d
+		}
+	]
+	subtitle: ["@246"]
+	title: "@247"
+}

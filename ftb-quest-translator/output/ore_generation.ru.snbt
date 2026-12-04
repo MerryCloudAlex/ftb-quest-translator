@@ -1,0 +1,1398 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "ore_generation"
+	group: "288DA1F92F7C0A7A"
+	icon: "minecraft:iron_ore"
+	id: "6A809CAE287B97BA"
+	order_index: 2
+	quest_links: [
+		{
+			id: "4B68740C721D04D5"
+			linked_quest: "7CAD6FF241A827F7"
+			shape: "square"
+			size: 1.5d
+			x: 9.0d
+			y: -2.0d
+		}
+		{
+			id: "2A7A9FDC95689799"
+			linked_quest: "41D32C5178760F47"
+			shape: "square"
+			size: 1.5d
+			x: 9.0d
+			y: 3.0d
+		}
+		{
+			id: "60F24741924E3089"
+			linked_quest: "2124BF15006733D5"
+			x: 13.0d
+			y: 3.0d
+		}
+		{
+			id: "4698A93708E9CFE0"
+			linked_quest: "2E36E5755B2F551C"
+			x: 13.0d
+			y: 2.0d
+		}
+		{
+			id: "2341B448D95269BD"
+			linked_quest: "5C94CF50090D7DA0"
+			x: 13.0d
+			y: 1.0d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["0C690272ED4FB1C3"]
+			description: [
+				"Некоторые сведения повторяют информацию из вводного задания, но мы решили подробнее раскрыть эту тему, если ты хочешь разобраться во всех деталях!"
+				""
+				"Готова к небольшому «лёгкому» чтению?"
+				"{@pagebreak}"
+				"Каждая жила может содержать до четырёх различных видов руды."
+				""
+				"Рудные жилы генерируются по &4сетке&r. Между соседними жилами в каждом из четырёх основных направлений — по 3 чанка. Каждая жила генерируется по собственному «шаблону»: одни имеют &6округлую форму&r, другие &aизвилистую&r, а остальные ты обнаружишь сама."
+				""
+				"Они появляются в &4центре&r чанков, у которых координаты X и Z имеют значение &b1 плюс число, кратное 3&r (-8, -5, -2, 1, 4, 7, ...). Обычно в выбранном чанке можно найти две жилы: одна находится в слое камня, а другая залегает глубже, в слое глубинного сланца."
+				""
+				"Однако рудные жилы могут быть удалены при генерации пещер, нефтяных месторождений или при попытке сгенерироваться над поверхностью земли."
+				"{@pagebreak}"
+				"Хорошая практика — ставить &dметки на карте&r для каждой найденной жилы и подписывать её тип. Возможно, тебе захочется возвращаться к ней несколько раз."
+				""
+				"Классическая рудная жила имеет высоту &d7 блоков&r, а руды в ней генерируются по 4 различным схемам:"
+				"- &9Верхняя руда&r генерируется в четырёх верхних слоях жилы."
+				"- &9Нижняя руда&r генерируется в трёх нижних слоях жилы."
+				"- &9Средняя руда&r генерируется в трёх средних слоях жилы."
+				"- &9Редкая руда&r может генерироваться в любом месте жилы. Именно этой руды в жиле будет меньше всего."
+				""
+				"Один и тот же тип руды может встречаться в двух различных схемах генерации, как, например, в жилах Cassiterite."
+			]
+			icon: "gtceu:cobalt_ore"
+			id: "41730E340B3D8EDA"
+			shape: "square"
+			size: 1.5d
+			subtitle: "К концу чтения ты станешь настоящим экспертом!"
+			tasks: [{
+				id: "502C58F19FF7DE24"
+				type: "checkmark"
+			}]
+			title: "Генерация руд"
+			x: 2.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: ["Стандартная жила Iron. Отличная цель, если нужно пополнить запасы."]
+			icon: "gtceu:yellow_limonite_ore"
+			id: "692F4312B3F73FAF"
+			size: 0.9d
+			subtitle: "Источник Iron и Copper"
+			tasks: [
+				{
+					id: "6BF52C2246A0844E"
+					item: "gtceu:raw_yellow_limonite"
+					type: "item"
+				}
+				{
+					id: "6CA526A4E36E2AA4"
+					item: "gtceu:raw_malachite"
+					type: "item"
+				}
+				{
+					id: "6749696D0F802C8E"
+					item: "gtceu:raw_goethite"
+					type: "item"
+				}
+				{
+					id: "322E7284449B296F"
+					item: "gtceu:raw_hematite"
+					type: "item"
+				}
+			]
+			title: "Limonite"
+			x: 0.8999999999999999d
+			y: -2.6999999999999997d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Эта жила — один из немногих непосредственных источников Gold в обычном мире."
+				""
+				"В GregTech есть множество других источников Gold, но, скорее всего, ты получишь гораздо больше золота, перерабатывая другие ресурсы."
+				""
+				"Vanadium Magnetite становится полезнее на этапе &bMV&r, когда ты сможешь выделять из неё Vanadium для производства Vanadium Steel."
+			]
+			icon: "gtceu:magnetite_ore"
+			id: "260E516A219825A2"
+			size: 0.9d
+			subtitle: "Источник Iron, Gold и Vanadium"
+			tasks: [
+				{
+					id: "2814C224F95FA845"
+					item: "gtceu:raw_magnetite"
+					type: "item"
+				}
+				{
+					id: "2E5F8E8AC59E87CF"
+					item: "gtceu:raw_vanadium_magnetite"
+					type: "item"
+				}
+				{
+					id: "15315A8A2513F7E4"
+					item: "minecraft:raw_gold"
+					type: "item"
+				}
+			]
+			title: "Magnetite"
+			x: 2.25d
+			y: -3.15d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Отличная жила, сочетающая Iron и Copper."
+				""
+				"Chalcopyrite сыграет важную роль на поздних этапах игры, когда тебе понадобится Platinum Group Sludge."
+			]
+			icon: "gtceu:pyrite_ore"
+			id: "03FBBA4A693011A8"
+			size: 0.9d
+			subtitle: "Источник Copper и Iron"
+			tasks: [
+				{
+					id: "21D9BE0CDF8D20D0"
+					item: "gtceu:raw_chalcopyrite"
+					type: "item"
+				}
+				{
+					id: "1915E87E03CA2995"
+					item: "minecraft:raw_iron"
+					type: "item"
+				}
+				{
+					id: "17AD746C72314452"
+					item: "gtceu:raw_pyrite"
+					type: "item"
+				}
+				{
+					id: "1EDF0D3646DB3983"
+					item: "minecraft:raw_copper"
+					type: "item"
+				}
+			]
+			title: "Pyrite"
+			x: 3.5999999999999996d
+			y: -2.6999999999999997d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Отличная жила для начала игры. Copper и Tin нужны для производства Bronze, Realgar станет твоим первым источником Arsenic, а Zeolite... в общем, особо ни для чего не пригодится."
+				"{@pagebreak}"
+				"&l&3История:&r&o Раньше GregTech автоматически генерировал рецепты, и Zeolite электролизовался партиями по 141 пыли за раз. Вот это да!"
+			]
+			icon: "gtceu:chalcopyrite_ore"
+			id: "4826DCD2FC457EA5"
+			size: 0.9d
+			subtitle: "Источник Copper и Tin"
+			tasks: [
+				{
+					id: "21B8E250B773443C"
+					item: "gtceu:raw_chalcopyrite"
+					type: "item"
+				}
+				{
+					id: "2C704F920F765D2D"
+					item: "gtceu:raw_zeolite"
+					type: "item"
+				}
+				{
+					id: "2AA6111227CF13B3"
+					item: "gtceu:raw_cassiterite"
+					type: "item"
+				}
+				{
+					id: "5EA6E475025D758C"
+					item: "gtceu:raw_realgar"
+					type: "item"
+				}
+			]
+			title: "Chalcopyrite"
+			x: 4.5d
+			y: -2.25d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: ["Чистая и очень богатая жила Tin — отличный вариант для ранней игры. Ты будешь на седьмом небе от счастья, если найдёшь такую в &6Паровую эпоху&r."]
+			icon: "gtceu:cassiterite_ore"
+			id: "3B379794A3030C73"
+			size: 0.9d
+			subtitle: "Главный источник Tin"
+			tasks: [
+				{
+					id: "46C302CBE74092FC"
+					item: "gtceu:raw_tin"
+					type: "item"
+				}
+				{
+					id: "55D733978CCBA87D"
+					item: "gtceu:raw_cassiterite"
+					type: "item"
+				}
+			]
+			title: "Cassiterite"
+			x: 4.95d
+			y: -1.3499999999999999d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Неплохая альтернатива чистой жиле Tin, если ты пока не нашла такую."
+				""
+				"Остальные руды здесь годятся разве что для украшения."
+			]
+			icon: "gtceu:cassiterite_sand_ore"
+			id: "41616C31D9C08648"
+			size: 0.9d
+			subtitle: "Источник Tin"
+			tasks: [
+				{
+					id: "281CC5BB43AB6FBC"
+					item: "gtceu:raw_cassiterite_sand"
+					type: "item"
+				}
+				{
+					id: "0A0980AD4738EF96"
+					item: "gtceu:raw_garnet_sand"
+					type: "item"
+				}
+				{
+					id: "28AFE5A9181D76A7"
+					item: "gtceu:raw_asbestos"
+					type: "item"
+				}
+				{
+					id: "3842A89827031CCB"
+					item: "gtceu:raw_diatomite"
+					type: "item"
+				}
+			]
+			title: "Cassiterite Sand"
+			x: 5.3999999999999995d
+			y: -0.44999999999999996d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Добывать Coal из руды и перерабатывать её в больших масштабах почти невыгодно: потребуется слишком много дополнительных этапов, чтобы превратить её в пригодное топливо. Но небольшой запас всё равно не помешает."
+				""
+				"Просто пропусти её через печь."
+			]
+			icon: "minecraft:coal_ore"
+			id: "1E27C654E2F6FFF2"
+			size: 0.9d
+			subtitle: "Источник загрязнения"
+			tasks: [{
+				id: "5FC26FB906B6F0A2"
+				item: "gtceu:raw_coal"
+				type: "item"
+			}]
+			title: "Coal"
+			x: 5.3999999999999995d
+			y: 0.44999999999999996d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Твой единственный источник Diamond!"
+				""
+				"Инструменты из Diamond имеют &6в пять раз большую прочность&r, чем железные. Но есть нюанс: для некоторых инструментов понадобятся Diamond Plates, а их производство требует Cutting Machine."
+				""
+				"При электролизе Diamond и Graphite дают огромное количество Carbon. Намёк понятен?.."
+				""
+				"&cПримечание:&r На ранних этапах игры не стоит измельчать Diamond в дробилке. Восстановить драгоценные камни из их пыли ты сможешь ещё нескоро — да и сам процесс будет медленным и трудоёмким..."
+			]
+			icon: "gtceu:graphite_ore"
+			id: "1B45DB5C85B68182"
+			size: 0.9d
+			subtitle: "Источник Diamond и Carbon"
+			tasks: [
+				{
+					id: "774FD60E5F9C5225"
+					item: "gtceu:raw_graphite"
+					type: "item"
+				}
+				{
+					id: "2B74642C6B76656E"
+					item: "gtceu:raw_diamond"
+					type: "item"
+				}
+				{
+					id: "00FC22EEB40F9783"
+					item: "gtceu:raw_coal"
+					type: "item"
+				}
+			]
+			title: "Graphite"
+			x: 4.95d
+			y: 1.3499999999999999d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Твой универсальный источник Chlorine."
+				""
+				"Если тебе нужен Lithium, помни, что его можно получить при переработке Lepidolite."
+			]
+			icon: "gtceu:salt_ore"
+			id: "5289D5049A236D55"
+			size: 0.9d
+			subtitle: "Источник Salt, Chlorine, Lithium и Fluorine"
+			tasks: [
+				{
+					id: "13B468D35939891B"
+					item: "gtceu:raw_salt"
+					type: "item"
+				}
+				{
+					id: "37199835CDD92171"
+					item: "gtceu:raw_rock_salt"
+					type: "item"
+				}
+				{
+					id: "1C5608B78BB94EF0"
+					item: "gtceu:raw_lepidolite"
+					type: "item"
+				}
+				{
+					id: "6D3D2CBF04EA7874"
+					item: "gtceu:raw_spodumene"
+					type: "item"
+				}
+			]
+			title: "Игровая ярость"
+			x: 4.5d
+			y: 2.25d
+		}
+		{
+			dependencies: ["1F6DF38FCDD40D83"]
+			description: [
+				"Эта жила становится особенно примечательной благодаря выходу Magnesium начиная со средней стадии игры."
+				""
+				"У Olivine также есть несколько применений: в некоторых рецептах она может заменять &aEmerald&r."
+			]
+			icon: "gtceu:olivine_ore"
+			id: "7C1B5559A03F6E02"
+			size: 1.0d
+			subtitle: "Источник Magnesium"
+			tasks: [
+				{
+					id: "0428A9705DCDEBC2"
+					item: "gtceu:raw_bentonite"
+					type: "item"
+				}
+				{
+					id: "387BAF2D08F8252F"
+					item: "gtceu:raw_magnesite"
+					type: "item"
+				}
+				{
+					id: "1AEF16C083DB932C"
+					item: "gtceu:raw_olivine"
+					type: "item"
+				}
+				{
+					id: "6AA7AF45E3FC02CE"
+					item: "gtceu:raw_glauconite_sand"
+					type: "item"
+				}
+			]
+			title: "Olivine"
+			x: 5.5d
+			y: 6.5d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Блестит! Вот, собственно, и всё!"
+				""
+				"Да, можешь даже не мечтать о том, чтобы сделать из неё украшения."
+			]
+			icon: "gtceu:red_garnet_ore"
+			id: "178285129CEA9F9F"
+			size: 0.9d
+			subtitle: "Источник ожерелий"
+			tasks: [
+				{
+					id: "50787547A7F0A72E"
+					item: "gtceu:raw_red_garnet"
+					type: "item"
+				}
+				{
+					id: "66ADB2741F652DFD"
+					item: "gtceu:raw_yellow_garnet"
+					type: "item"
+				}
+				{
+					id: "3DB2F28F248E5030"
+					item: "gtceu:raw_amethyst"
+					type: "item"
+				}
+				{
+					id: "74912302B5E832B7"
+					item: "gtceu:raw_opal"
+					type: "item"
+				}
+			]
+			title: "Garnet"
+			x: 3.5999999999999996d
+			y: 2.6999999999999997d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Эй, кто-нибудь помнит Forestry?"
+				""
+				"По сути, это единственная жила, к которой стоит обратиться за Phosphorus. Правда, для его получения потребуется довольно много этапов переработки."
+				""
+				"Со временем Pyrochlore станет чрезвычайно ценным ресурсом, поскольку является хорошим источником Niobium."
+			]
+			icon: "gtceu:apatite_ore"
+			id: "70252B72F7728EFD"
+			size: 0.9d
+			subtitle: "Источник Calcium, Phosphorus и Niobium"
+			tasks: [
+				{
+					id: "1091719F41C151CE"
+					item: "gtceu:raw_apatite"
+					type: "item"
+				}
+				{
+					id: "469D723F9710A9C1"
+					item: "gtceu:raw_tricalcium_phosphate"
+					type: "item"
+				}
+				{
+					id: "03E0E4E97A8DF31E"
+					item: "gtceu:raw_pyrochlore"
+					type: "item"
+				}
+			]
+			title: "Apatite"
+			x: 1.7999999999999998d
+			y: 3.15d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Твоя классическая жила Redstone."
+				""
+				"Ruby очень важен благодаря содержащемуся в нём Chromium. Ты быстро поймёшь, что Chromium никогда не бывает слишком много!"
+			]
+			icon: "minecraft:redstone_ore"
+			id: "2E5A71CED4B01657"
+			size: 0.9d
+			subtitle: "Источник Redstone, Ruby, Chromium и Mercury"
+			tasks: [
+				{
+					id: "2CE255679DBEF5D8"
+					item: "gtceu:raw_redstone"
+					type: "item"
+				}
+				{
+					id: "0E2985CCA3ADC16D"
+					item: "gtceu:raw_ruby"
+					type: "item"
+				}
+				{
+					id: "086C90A681E3DAC8"
+					item: "gtceu:raw_cinnabar"
+					type: "item"
+				}
+			]
+			title: "Redstone"
+			x: 0.8999999999999999d
+			y: 2.6999999999999997d
+		}
+		{
+			dependencies: ["1F6DF38FCDD40D83"]
+			description: [
+				"Обе разновидности Sapphire служат твоим основным источником Aluminium, пока ты не откроешь другие рецепты электролиза на этапе &bMV&r."
+				""
+				"Два других драгоценных камня в лучшем случае посредственны."
+			]
+			icon: "gtceu:sapphire_ore"
+			id: "6EFE154D32A2155E"
+			size: 1.0d
+			subtitle: "Источник Aluminium"
+			tasks: [
+				{
+					id: "1318A25CD8DF8CC8"
+					item: "gtceu:raw_almandine"
+					type: "item"
+				}
+				{
+					id: "4621A5772F8A1346"
+					item: "gtceu:raw_pyrope"
+					type: "item"
+				}
+				{
+					id: "74E7B27F19B5BB90"
+					item: "gtceu:raw_sapphire"
+					type: "item"
+				}
+				{
+					id: "597389A21B4802B9"
+					item: "gtceu:raw_green_sapphire"
+					type: "item"
+				}
+			]
+			title: "Sapphire"
+			x: 4.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Хороший источник &6Heavy Oil&r, которое пригодится для установок по производству &6Diesel&r на ранних этапах игры."
+				""
+				"Если не хочешь тратить время на переработку Oilsands через свою производственную линию, можешь просто пропустить её через &bцентрифугу&r, чтобы сразу получить Heavy Oil."
+			]
+			icon: "gtceu:oilsands_ore"
+			id: "7C35B6B0B4CFFEB2"
+			size: 0.9d
+			subtitle: "Источник американской мечты"
+			tasks: [{
+				id: "301C4CD1E47E2D02"
+				item: "gtceu:raw_oilsands"
+				type: "item"
+			}]
+			title: "Oilsands"
+			x: 0.0d
+			y: 2.25d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Эта жила — просто мем. Она буквально называется жилой Lubricant."
+				""
+				"Но, несмотря на это, Lubricant всегда пригодится твоим &eCutting Machines&r, чтобы фабрика работала без перебоев."
+			]
+			icon: "gtceu:soapstone_ore"
+			id: "676667089653641C"
+			size: 0.9d
+			subtitle: "Источник Lubricant"
+			tasks: [
+				{
+					id: "4E280784AE8DC125"
+					item: "gtceu:raw_soapstone"
+					type: "item"
+				}
+				{
+					id: "232376309055C021"
+					item: "gtceu:raw_talc"
+					type: "item"
+				}
+				{
+					id: "634BF4E9CE99821E"
+					item: "gtceu:raw_glauconite_sand"
+					type: "item"
+				}
+				{
+					id: "73EFE59001EDA5CC"
+					item: "gtceu:raw_pentlandite"
+					type: "item"
+				}
+			]
+			title: "Soapstone"
+			x: -0.44999999999999996d
+			y: 1.3499999999999999d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Знаешь ли ты, что Lazurite и Sodalite можно использовать вместо &9Lapis&r при зачаровании?"
+				""
+				"Sodalite — самая ценная руда в этой жиле благодаря полезному рецепту электролиза, который станет доступен на этапе &bMV&r."
+			]
+			icon: "gtceu:lapis_ore"
+			id: "39A58AFE2E0C13EB"
+			size: 0.9d
+			subtitle: "Источник Lapis Lazuli, Aluminium, Sodium и Chlorine"
+			tasks: [
+				{
+					id: "3E903B26B6E0D98E"
+					item: "gtceu:raw_lazurite"
+					type: "item"
+				}
+				{
+					id: "32D7780756D44749"
+					item: "gtceu:raw_sodalite"
+					type: "item"
+				}
+				{
+					id: "606762EB6B4E6B44"
+					item: "gtceu:raw_lapis"
+					type: "item"
+				}
+				{
+					id: "2A1B5CB79B4824D2"
+					item: "gtceu:raw_calcite"
+					type: "item"
+				}
+			]
+			title: "Lapis"
+			x: -0.8999999999999999d
+			y: 0.44999999999999996d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Большинство игроков приходят сюда именно за Pyrolusite. При прямой переплавке она превращается в Manganese, который понадобится тебе в больших количествах на этапе &6HV&r."
+				""
+				"Со временем Tantalite станет чрезвычайно ценной благодаря побочному продукту Niobium и своей полезности при создании &bSMD Components&r."
+			]
+			icon: "gtceu:pyrolusite_ore"
+			id: "2C75A50B17AA9AF1"
+			size: 0.9d
+			subtitle: "Источник Manganese"
+			tasks: [
+				{
+					id: "10FC904696261AF3"
+					item: "gtceu:raw_grossular"
+					type: "item"
+				}
+				{
+					id: "2AB5A89CE949A602"
+					item: "gtceu:raw_spessartine"
+					type: "item"
+				}
+				{
+					id: "6119F8F02D09746A"
+					item: "gtceu:raw_pyrolusite"
+					type: "item"
+				}
+				{
+					id: "3C4F10C849D57CEE"
+					item: "gtceu:raw_tantalite"
+					type: "item"
+				}
+			]
+			title: "Pyrolusite"
+			x: -0.8999999999999999d
+			y: -0.44999999999999996d
+		}
+		{
+			dependencies: ["1F6DF38FCDD40D83"]
+			description: ["Самый стабильный источник Lead и Silver."]
+			icon: "gtceu:galena_ore"
+			id: "14587AE142D84E12"
+			size: 1.0d
+			subtitle: "Источник Lead и Silver"
+			tasks: [
+				{
+					id: "4E3A072619DD0ADD"
+					item: "gtceu:raw_galena"
+					type: "item"
+				}
+				{
+					id: "630590BF96CFC43C"
+					item: "gtceu:raw_silver"
+					type: "item"
+				}
+				{
+					id: "1F04EE0BC55BBC3D"
+					item: "gtceu:raw_lead"
+					type: "item"
+				}
+			]
+			title: "Galena"
+			x: 2.5d
+			y: 6.5d
+		}
+		{
+			dependencies: ["1F6DF38FCDD40D83"]
+			description: [
+				"Твой единственный надёжный источник Nickel."
+				""
+				"Из Cobalt также получаются вполне неплохие трубы для предметов на ранних этапах игры!"
+			]
+			icon: "gtceu:nickel_ore"
+			id: "38C955F6CBDD95BD"
+			size: 1.0d
+			subtitle: "Источник Nickel и Cobalt"
+			tasks: [
+				{
+					id: "2B48BE1948B21FA3"
+					item: "gtceu:raw_garnierite"
+					type: "item"
+				}
+				{
+					id: "7C7612EE2B7E4EC5"
+					item: "gtceu:raw_nickel"
+					type: "item"
+				}
+				{
+					id: "67E57FC9827B5092"
+					item: "gtceu:raw_cobaltite"
+					type: "item"
+				}
+				{
+					id: "037ACF0F26406F6A"
+					item: "gtceu:raw_pentlandite"
+					type: "item"
+				}
+			]
+			title: "Nickel"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Источник Bauxite для получения твоего самого первого Titanium."
+				""
+				"Kyanite и Mica при разложении электролизом дают несколько полезных продуктов, но есть варианты гораздо лучше. Поэтому не стоит специально искать их ради побочных продуктов."
+				""
+				"&8(Эта жила, вероятно, раздражает среднестатистического игрока GTNH...)&r"
+			]
+			icon: "gtceu:mica_ore"
+			id: "0B4BA438FE7F3640"
+			size: 0.9d
+			subtitle: "Источник Aluminium, Fluorine и Titanium"
+			tasks: [
+				{
+					id: "7296DE6280CBC6A1"
+					item: "gtceu:raw_kyanite"
+					type: "item"
+				}
+				{
+					id: "74D148653E7A1B25"
+					item: "gtceu:raw_mica"
+					type: "item"
+				}
+				{
+					id: "6173C7077E889C16"
+					item: "gtceu:raw_bauxite"
+					type: "item"
+				}
+				{
+					id: "0091A8A8857BFCA3"
+					item: "gtceu:raw_pollucite"
+					type: "item"
+				}
+			]
+			title: "Mica"
+			x: -0.44999999999999996d
+			y: -1.3499999999999999d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: [
+				"Худшая жила Iron. На ранних этапах она ещё может пригодиться, но на этом её полезность заканчивается."
+				""
+				"Мы всё равно тебя любим, жила Mineral Sand!"
+			]
+			icon: "gtceu:granitic_mineral_sand_ore"
+			id: "5295C4AEFA8417F3"
+			size: 0.9d
+			subtitle: "Источник Iron"
+			tasks: [
+				{
+					id: "0A9878360139CD46"
+					item: "gtceu:raw_basaltic_mineral_sand"
+					type: "item"
+				}
+				{
+					id: "4080824C57EFA2C2"
+					item: "gtceu:raw_granitic_mineral_sand"
+					type: "item"
+				}
+				{
+					id: "37B33325ED63458D"
+					item: "gtceu:raw_fullers_earth"
+					type: "item"
+				}
+				{
+					id: "1399C23538D97FDE"
+					item: "gtceu:raw_gypsum"
+					type: "item"
+				}
+			]
+			title: "Mineral Sand"
+			x: 0.0d
+			y: -2.25d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Основная жила Rare Earth для продвижения по игре на этапе &5EV&r и далее."
+				""
+				"&l&3История:&r&o Эта жила довольно долго была багнутой. В ней никогда на самом деле не было Monazite, но никто этого не замечал (ну, по крайней мере, никто не сообщал об этом!) на протяжении многих-многих месяцев. А ты заметила?"
+			]
+			icon: "gtceu:netherrack_bastnasite_ore"
+			id: "2171AF09E76A5968"
+			size: 0.9d
+			subtitle: "Источник Rare Earth, Neodymium и Fluorine"
+			tasks: [
+				{
+					id: "7628A17F2E48C5E7"
+					item: "gtceu:raw_bastnasite"
+					type: "item"
+				}
+				{
+					id: "20F2A4B11E2086CB"
+					item: "gtceu:raw_monazite"
+					type: "item"
+				}
+				{
+					id: "5233FC3D4022C248"
+					item: "gtceu:raw_neodymium"
+					type: "item"
+				}
+			]
+			title: "Bastnatite"
+			x: 7.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: ["Emerald — полезная руда в этой жиле. Она используется в небольших количествах на этапе &bMV&r, а гораздо позже становится частью процесса производства Crystal и Wetware схем."]
+			icon: "gtceu:netherrack_emerald_ore"
+			id: "594D84730913698A"
+			size: 0.9d
+			subtitle: "Источник Beryllium, Emerald и Thorium"
+			tasks: [
+				{
+					id: "14C64BEBBC783475"
+					item: "gtceu:raw_beryllium"
+					type: "item"
+				}
+				{
+					id: "2C9AE00CBFC47850"
+					item: "gtceu:raw_emerald"
+					type: "item"
+				}
+				{
+					id: "2CFDEB3CBF188CB9"
+					item: "gtceu:raw_thorium"
+					type: "item"
+				}
+			]
+			title: "Emerald"
+			x: 8.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Эта жила встречается очень редко! Поздравляем, что тебе удалось её найти."
+				""
+				"&8(Или, по крайней мере... она должна быть редкой.)&r"
+				""
+				"Воспринимай содержимое этой жилы как «&7&oв основном Molybdenum и немного всего остального&r». Да, главное здесь — именно Molybdenum."
+			]
+			icon: "gtceu:netherrack_molybdenum_ore"
+			id: "63CB3C9F5A61E0C4"
+			size: 0.9d
+			subtitle: "Источник Molybdenum"
+			tasks: [
+				{
+					id: "382A7CC243D7042E"
+					item: "gtceu:raw_wulfenite"
+					type: "item"
+				}
+				{
+					id: "5C1C4E3F40124FC4"
+					item: "gtceu:raw_molybdenite"
+					type: "item"
+				}
+				{
+					id: "38AF18FEEE493EB7"
+					item: "gtceu:raw_molybdenum"
+					type: "item"
+				}
+				{
+					id: "774C2E5939FE97B9"
+					item: "gtceu:raw_powellite"
+					type: "item"
+				}
+			]
+			title: "Molybdenum"
+			x: 9.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Твой пропуск в &bApplied Energistics 2&r спрятан глубоко внутри жилы Certus Quartz."
+				""
+				"Кроме того, помни, что Barite при электролизе превращается в Barium, который впоследствии понадобится тебе для производства сверхпроводников высоких уровней."
+			]
+			icon: "gtceu:netherrack_certus_quartz_ore"
+			id: "517D50E748A129AB"
+			size: 0.9d
+			subtitle: "Источник AE2 и Barium"
+			tasks: [
+				{
+					id: "753C65ED1CA407C7"
+					item: "gtceu:raw_quartzite"
+					type: "item"
+				}
+				{
+					id: "67D3F0CB9F86C4B1"
+					item: "gtceu:raw_certus_quartz"
+					type: "item"
+				}
+				{
+					id: "5E2B885CEDBB3612"
+					item: "gtceu:raw_barite"
+					type: "item"
+				}
+			]
+			title: "Certus Quartz"
+			x: 10.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Electrotine важен для продвижения на этапе &6HV&r. При центрифугировании он превращается в Electrum (источник Gold и Silver) и Redstone."
+				""
+				"Saltpeter используется в нескольких реакциях, а... две другие руды здесь довольно посредственные."
+				"{@pagebreak}"
+				"&l&3История:&r&o Знакомо ли тебе слово «Nikolite»? По сути, это прародитель Electrotine из мода RedPower."
+			]
+			icon: "gtceu:netherrack_saltpeter_ore"
+			id: "1F572D638AAACA21"
+			size: 0.9d
+			subtitle: "Источник Potassium и Electrum"
+			tasks: [
+				{
+					id: "5483A769AEEA0FA0"
+					item: "gtceu:raw_saltpeter"
+					type: "item"
+				}
+				{
+					id: "516DBCF047AE54F5"
+					item: "gtceu:raw_diatomite"
+					type: "item"
+				}
+				{
+					id: "0D26545E6CC6046C"
+					item: "gtceu:raw_electrotine"
+					type: "item"
+				}
+				{
+					id: "35EEFC7F426C571D"
+					item: "gtceu:raw_alunite"
+					type: "item"
+				}
+			]
+			title: "Saltpeter"
+			x: 11.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Обе разновидности Topaz отлично подходят для последующего электролиза."
+				""
+				"Благодаря этому эта жила становится одним из лучших источников Fluorine."
+			]
+			icon: "gtceu:netherrack_topaz_ore"
+			id: "37EC97FB0FC6C56D"
+			size: 0.9d
+			subtitle: "Источник Copper и Fluorine"
+			tasks: [
+				{
+					id: "29303BBBF186EA1B"
+					item: "gtceu:raw_blue_topaz"
+					type: "item"
+				}
+				{
+					id: "73E7A603F86446FC"
+					item: "gtceu:raw_topaz"
+					type: "item"
+				}
+				{
+					id: "74FEBF511ED054F7"
+					item: "gtceu:raw_chalcocite"
+					type: "item"
+				}
+				{
+					id: "78BC31A5EA9316A0"
+					item: "gtceu:raw_bornite"
+					type: "item"
+				}
+			]
+			title: "Topaz"
+			x: 10.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Почти чистая жила Copper. Проклятая Stibnite, портит нам всю чистоту!"
+				""
+				"Впрочем, жаловаться на её присутствие не стоит: Stibnite при прямой переплавке превращается в Antimony, который понадобится тебе уже на этапе &7LV&r для производства батарей."
+			]
+			icon: "gtceu:netherrack_tetrahedrite_ore"
+			id: "45B62B35180593EA"
+			size: 0.9d
+			subtitle: "Источник Copper и Antimony"
+			tasks: [
+				{
+					id: "65BB3345F5602A55"
+					item: "gtceu:raw_tetrahedrite"
+					type: "item"
+				}
+				{
+					id: "4253F5C16717E664"
+					item: "minecraft:raw_copper"
+					type: "item"
+				}
+				{
+					id: "30CFBE92202683E8"
+					item: "gtceu:raw_stibnite"
+					type: "item"
+				}
+			]
+			title: "Tetrahedrite"
+			x: 9.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Эту разновидность Nether Limonite не стоит недооценивать."
+				""
+				"Благодаря &aудвоенному выходу ресурсов&r из руд Нижнего мира это отличный источник Iron и Gold."
+			]
+			icon: "gtceu:netherrack_yellow_limonite_ore"
+			id: "0AFADD21454D968E"
+			size: 0.9d
+			subtitle: "Источник Iron и Gold"
+			tasks: [
+				{
+					id: "0C549A9F07E02FA6"
+					item: "gtceu:raw_yellow_limonite"
+					type: "item"
+				}
+				{
+					id: "0EDAF96D2A679486"
+					item: "minecraft:raw_iron"
+					type: "item"
+				}
+				{
+					id: "673D33A59E428107"
+					item: "minecraft:raw_gold"
+					type: "item"
+				}
+			]
+			title: "Limonite"
+			x: 8.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Твоя первая экспедиция в Нижний мир должна быть посвящена поиску &eSulfur&r — именно она содержится в этой жиле! Будь осторожна: обычно жила генерируется на высоте от y=10 до y=30. Возьми с собой зелья огнестойкости!"
+				""
+				"Sphalerite чрезвычайно ценна, поскольку при переработке даёт Gallium. Кроме того, при прямой переплавке она превращается в Zinc."
+			]
+			icon: "gtceu:netherrack_sulfur_ore"
+			id: "030E299F75640977"
+			size: 0.9d
+			subtitle: "Источник Sulfur, Iron и Zinc"
+			tasks: [
+				{
+					id: "022CC6EDF95C7696"
+					item: "gtceu:raw_sulfur"
+					type: "item"
+				}
+				{
+					id: "6F3BBA2545C154CD"
+					item: "gtceu:raw_pyrite"
+					type: "item"
+				}
+				{
+					id: "61F9BD58FBB8804F"
+					item: "gtceu:raw_sphalerite"
+					type: "item"
+				}
+			]
+			title: "Sulfur"
+			x: 7.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["7CAD6FF241A827F7"]
+			description: [
+				"Твоя классическая жила Nether Quartz."
+				""
+				"Добыть Silicon не так уж сложно, но Quartzite тоже является неплохим источником."
+			]
+			icon: "gtceu:netherrack_nether_quartz_ore"
+			id: "0269FCDE2628904A"
+			size: 0.9d
+			subtitle: "Источник Nether Quartz и Silicon"
+			tasks: [
+				{
+					id: "3ABB4181FEA31D22"
+					item: "gtceu:raw_nether_quartz"
+					type: "item"
+				}
+				{
+					id: "152834A4F7A00AEC"
+					item: "gtceu:raw_quartzite"
+					type: "item"
+				}
+			]
+			title: "Quartz"
+			x: 7.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["41D32C5178760F47"]
+			description: [
+				"К тому времени, как ты доберёшься сюда, у тебя, возможно, уже будут огромные запасы Iron. Но не стоит недооценивать полезность этой жилы."
+				""
+				"Chromite — отличный источник Chromium, а Vanadium понадобится в больших количествах на поздних этапах игры."
+			]
+			icon: "gtceu:endstone_magnetite_ore"
+			id: "4FC668EF2BF294ED"
+			subtitle: "Источник Iron, Vanadium, Gold и Chromium"
+			tasks: [
+				{
+					id: "221E6D04EBEC9DDE"
+					item: "gtceu:raw_magnetite"
+					type: "item"
+				}
+				{
+					id: "595577EA15045970"
+					item: "gtceu:raw_vanadium_magnetite"
+					type: "item"
+				}
+				{
+					id: "22990DDA1E1B862C"
+					item: "gtceu:raw_chromite"
+					type: "item"
+				}
+				{
+					id: "48CBB7AE11A1F841"
+					item: "minecraft:raw_gold"
+					type: "item"
+				}
+			]
+			title: "Magnetite"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["41D32C5178760F47"]
+			description: [
+				"Опытные поклонники научной фантастики могут узнать &2Naquadah&r из сериала &dStargate&r! Ты обнаружишь, что этот материал станет незаменимым начиная с этапа &dLuV&r."
+				""
+				"На этапе &dLuV&r Naquadah можно перерабатывать для получения Titanium, Trinium, Barium, Gallium, Indium, Phosphorus, Enriched Naquadah и Naquadria. Вот это универсальность!"
+				""
+				"Перейдём к другой руде: &cPlutonium&r используется для запуска цикла производства Radon, необходимого на этапе &9IV&r."
+			]
+			icon: "gtceu:endstone_naquadah_ore"
+			id: "143B1AE1F3CF53EF"
+			subtitle: "Источник... очень многого."
+			tasks: [
+				{
+					id: "310ED3BE9C7FD9E2"
+					item: "gtceu:raw_naquadah"
+					type: "item"
+				}
+				{
+					id: "21A34924E41D1BE6"
+					item: "gtceu:raw_plutonium"
+					type: "item"
+				}
+			]
+			title: "Naquadah"
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["41D32C5178760F47"]
+			description: [
+				"Platinum начинает использоваться на этапе &5EV&r."
+				""
+				"Цепочка переработки Platinum Group Sludge становится необходимой на этапе &1IV&r, а Sheldonite — лучшая руда, с которой стоит начать эту переработку."
+				"{@pagebreak}"
+				"&l&3История:&r&o В реальном мире руда Sheldonite на самом деле называется Cooperite. GregoriusT решил, что будет «ха-ха, смешно», если сделать отсылку к Sheldon Cooper, хотя именно в честь него &lне&r&o назвали эту руду! Мы продолжили эту «ха-ха, смешную» шутку."
+			]
+			icon: "gtceu:endstone_cooperite_ore"
+			id: "4D76C334B251EB3A"
+			subtitle: "Источник снова очень многого..."
+			tasks: [
+				{
+					id: "4547E85950CB15E4"
+					item: "gtceu:raw_bornite"
+					type: "item"
+				}
+				{
+					id: "2779AA47A008FE68"
+					item: "gtceu:raw_cooperite"
+					type: "item"
+				}
+				{
+					id: "41E8420E7558A052"
+					item: "gtceu:raw_platinum"
+					type: "item"
+				}
+				{
+					id: "1CE21684D9A3CB10"
+					item: "gtceu:raw_palladium"
+					type: "item"
+				}
+			]
+			title: "Sheldonite"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["41D32C5178760F47"]
+			description: [
+				"Твой единственный источник &9Tungsten&r! Технически ты можешь получить Tungstate, измельчив &eEnd Stone&r, но выход будет крошечным. Лучше перерабатывай эти руды!"
+				""
+				"Чрезвычайно важная жила, поскольку Tungsten используется в огромных количествах начиная с этапа &9IV&r."
+			]
+			icon: "gtceu:endstone_scheelite_ore"
+			id: "5AA98D1298FD90BA"
+			subtitle: "Источник Tungsten и Lithium"
+			tasks: [
+				{
+					id: "30446661E519BD77"
+					item: "gtceu:raw_scheelite"
+					type: "item"
+				}
+				{
+					id: "05FE206449587AFC"
+					item: "gtceu:raw_tungstate"
+					type: "item"
+				}
+				{
+					id: "568AE4406565E837"
+					item: "gtceu:raw_lithium"
+					type: "item"
+				}
+			]
+			title: "Scheelite"
+			x: 10.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["41D32C5178760F47"]
+			description: [
+				"Жила, которую стоит добывать ради &bAluminium&r и &dTitanium&r, если ты в здравом уме."
+				""
+				"Забудь о жилах Mica — будущее за Bauxite!"
+			]
+			icon: "gtceu:endstone_bauxite_ore"
+			id: "40B40DF0D1295A90"
+			subtitle: "Источник Aluminium, Titanium и Gallium"
+			tasks: [
+				{
+					id: "165615C81FEAE3C3"
+					item: "gtceu:raw_bauxite"
+					type: "item"
+				}
+				{
+					id: "733D9A9B816EFA73"
+					item: "gtceu:raw_ilmenite"
+					type: "item"
+				}
+				{
+					id: "62761B7C37615A6D"
+					item: "gtceu:raw_aluminium"
+					type: "item"
+				}
+			]
+			title: "Bauxite"
+			x: 7.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["41D32C5178760F47"]
+			description: [
+				"Единственная жила Uranium!"
+				""
+				"У Uranium есть несколько второстепенных применений на этапе &5EV&r и далее."
+				""
+				"Знаешь ли ты, что в будущем ядерные реакторы могут появиться в &bGTCEu&r?"
+			]
+			icon: "gtceu:endstone_pitchblende_ore"
+			id: "5ED483A04095EFA3"
+			subtitle: "Источник Uranium, Thorium и Lead"
+			tasks: [
+				{
+					id: "6174FF347A1D09AE"
+					item: "gtceu:raw_pitchblende"
+					type: "item"
+				}
+				{
+					id: "449DE0416421D8ED"
+					item: "gtceu:raw_uraninite"
+					type: "item"
+				}
+			]
+			title: "Pitchblende"
+			x: 11.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["54F4CA08A20523D9"]
+			icon: "twilightforest:twilight_portal_miniature_structure"
+			id: "1F6DF38FCDD40D83"
+			tasks: [{
+				dimension: "twilightforest:twilight_forest"
+				id: "4F60864D4F4058E2"
+				title: "Twilight Forest"
+				type: "dimension"
+			}]
+			x: 4.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["41730E340B3D8EDA"]
+			description: ["Возможно, сейчас этот ресурс тебе почти ни для чего не нужен... но обязательно обрати на него внимание как на ранний источник Nickel. Остальное пригодится позже :)"]
+			icon: "gtceu:apatite_ore"
+			id: "61DD48AD4C25417D"
+			size: 0.9d
+			subtitle: "Источник Soapstone, Talc, Glauconite Sand и Pentlandite"
+			tasks: [
+				{
+					id: "264CD3DD2FD32A8F"
+					item: "gtceu:raw_soapstone"
+					type: "item"
+				}
+				{
+					id: "57F9AA7BED65B85D"
+					item: "gtceu:raw_talc"
+					type: "item"
+				}
+				{
+					id: "58A5F569211A50AE"
+					item: "gtceu:raw_glauconite_sand"
+					type: "item"
+				}
+				{
+					id: "78BD1F93133A7899"
+					item: "gtceu:raw_pentlandite"
+					type: "item"
+				}
+			]
+			title: "Lubricant"
+			x: 2.6999999999999997d
+			y: 3.15d
+		}
+	]
+	subtitle: ["Руды на любой вкус и многое другое"]
+	title: "Генерация руд"
+}

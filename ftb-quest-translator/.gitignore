@@ -1,4 +1,7 @@
 #biba
-
+# Local API credentials
+.env
+.env.*
+!.env.example
 # Temporary translation sessions are local recovery data.
 /translations/.sessions/
