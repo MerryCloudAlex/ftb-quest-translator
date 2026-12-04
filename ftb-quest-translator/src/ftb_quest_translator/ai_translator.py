@@ -226,7 +226,11 @@ class DeepSeekTranslator:
         source_hash = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         segments, layouts = _prepare_segments(originals)
         session_path = output_path.parent / ".sessions" / f"{output_path.stem}.ai.json"
-        translated_segments: dict[str, str] = {}
+        # Whitespace-only fragments are structural spacing, not language.
+        # Keep them byte-for-byte instead of sending them to the model.
+        translated_segments: dict[str, str] = {
+            key: value for key, value in segments.items() if not value.strip()
+        }
 
         # Checkpoints from the previous format stored complete strings with
         # formatting placeholders. Only version 2 segment checkpoints are safe
