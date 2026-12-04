@@ -9,7 +9,7 @@ from .extractor import _escape_snbt_content
 from .lexer import TokenType, tokenize
 
 
-_PROTECTED = re.compile(r"⟦(?:FMT|TAG):(.*?)⟧")
+_PROTECTED = re.compile(r"\[\[FTB_(?:FMT|TAG):(.*?)\]\]")
 
 
 class RestorationError(ValueError):
