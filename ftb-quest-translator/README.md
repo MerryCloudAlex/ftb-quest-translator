@@ -21,8 +21,9 @@ Minecraft formatting codes such as &e and &r, plus inline tags such as
 {@item minecraft:oak_log}, are represented by protected tokens in the JSON
 file, for example [[FTB_FMT:&e]] and
 [[FTB_TAG:{@item minecraft:oak_log}]]. Do not remove, edit or reorder these
-tokens. The manager and AI translator validate them before accepting a
-translation.
+tokens. The AI translator separates ordinary text fragments from protected
+tokens before calling the API. Only ordinary text is sent to the model; the
+program restores every token in its exact original position after translation.
 
 ## Requirements
 
@@ -61,8 +62,9 @@ Translate the extracted JSON:
     .venv\Scripts\python.exe -m ftb_quest_translator.cli translate extracted\quests.translation.json
 
 By default, the translated JSON is written to
-translations/<input-name>.ru.json. The API processes 15 strings per
-request. Change the batch size or output path if needed:
+translations/<input-name>.ru.json. The API processes up to 15 text fragments
+per request (a single source string may contain several fragments separated
+by formatting tokens). Change the batch size or output path if needed:
 
     .venv\Scripts\python.exe -m ftb_quest_translator.cli translate extracted\quests.translation.json --batch-size 10 -o translations\quests.ru.json
 
@@ -70,10 +72,11 @@ Successful batches are checkpointed in translations/.sessions/. If the
 process is interrupted, run the same command again to continue with the
 remaining strings. Use --no-resume to ignore the checkpoint and start over.
 
-The translator validates the exact marker key set, non-empty string values,
-and the exact order and contents of protected formatting/tag tokens. A batch
-that fails validation is rejected and is not checkpointed. API calls incur
-charges on the ProxyAPI balance.
+The translator validates the exact fragment key set and non-empty responses.
+Protected formatting/tag tokens never enter the API request: they are kept in
+a local layout and reinserted programmatically, preserving their exact order
+and positions. Successful fragment batches are checkpointed in a versioned
+session file. API calls incur charges on the ProxyAPI balance.
 
 After reviewing the translated JSON, restore it into the extracted SNBT
 template:
