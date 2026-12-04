@@ -87,6 +87,21 @@ The original SNBT file is never overwritten. AI translation is a draft:
 structural validation cannot guarantee that every game term or sentence is
 linguistically correct, so review the result before using it in a modpack.
 
+## Short commands on Windows
+
+A small `qft.cmd` helper is included for Windows users. Run these commands
+from the project directory; the helper locates the virtual environment in
+either the project folder or its parent folder, so activation is not needed:
+
+    .\qft.cmd extract quests
+    .\qft.cmd translate quests
+    .\qft.cmd restore quests
+
+Replace `quests` with the source file name in `input/`. The `.snbt`
+extension is optional. The commands use the standard `extracted/`,
+`translations/` and `output/` directories. The translate command makes
+paid API requests through ProxyAPI; extract and restore do not.
+
 ## Interactive translation manager
 
 Start the manager:
