@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    paths:
+      - "ftb-quest-translator/**"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    paths:
+      - "ftb-quest-translator/**"
+      - ".github/workflows/tests.yml"
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ftb-quest-translator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project
+        run: python -m pip install -e ".[dev]"
+      - name: Run tests
+        run: python -m pytest -v
